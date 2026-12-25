@@ -1,0 +1,8 @@
+dist
+.ssr
+coverage
+playwright-report
+test-results
+package-lock.json
+public/images
+dist-fixture

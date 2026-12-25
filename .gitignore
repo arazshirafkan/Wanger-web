@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.ssr/
+coverage/
+playwright-report/
+test-results/
+.lighthouse/
+*.tsbuildinfo
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+dist-fixture
