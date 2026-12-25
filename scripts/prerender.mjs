@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const dist = join(root, 'dist');
+const dist = join(root, process.env.BUILD_DIR ?? 'dist');
 const { allPagePaths, buildSiteFiles, LANGUAGES, localizePath, renderPage } = await import(
   pathToFileURL(join(root, '.ssr/entry-server.js')).href
 );

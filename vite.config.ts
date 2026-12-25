@@ -10,6 +10,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   },
   build: {
     target: 'es2022',
+    outDir: process.env.BUILD_DIR ?? 'dist',
     // The prerender step reads this to preload the right font and route chunks.
     manifest: !isSsrBuild,
     copyPublicDir: !isSsrBuild,
