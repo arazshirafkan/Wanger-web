@@ -1,0 +1,116 @@
+import type { Product } from './types';
+
+export const architect: Product = {
+  id: 'architect',
+  slug: 'architect',
+  name: 'Wanger Architect',
+  category: 'design-construction',
+  status: 'in-development',
+  statusNote: {
+    en: 'A public preview page is online. The workspace itself is not open for sign-in yet.',
+    fa: 'صفحه‌ی پیش‌نمایش عمومی در دسترس است، اما ورود به خود محیط کار هنوز باز نشده است.',
+  },
+  summary: {
+    en: 'A bilingual workspace for architects: calculations, projects and documents in one place.',
+    fa: 'محیط کار دوزبانه برای معماران؛ محاسبات، پروژه‌ها و اسناد در یک‌جا.',
+  },
+  overview: {
+    en: 'Wanger Architect is an architecture workspace in English and Persian. It is designed to work as an independent browser application, a Telegram Mini App and a Telegram bot, all sharing one backend and one account.',
+    fa: 'Wanger Architect یک محیط کار معماری به زبان فارسی و انگلیسی است. این محصول به‌صورت برنامه‌ی مستقل مرورگر، مینی‌اپ تلگرام و ربات تلگرام طراحی شده و همه‌ی این کانال‌ها از یک سرور و یک حساب مشترک استفاده می‌کنند.',
+  },
+  purpose: {
+    en: 'Architects and students move between calculators, task lists and folders of drawings. Architect brings that work together and shows the formula, steps and assumptions behind each result.',
+    fa: 'معماران و دانشجویان معماری مدام میان ماشین‌حساب، فهرست کارها و پوشه‌ی نقشه‌ها جابه‌جا می‌شوند. Architect این کارها را کنار هم می‌آورد و فرمول، مراحل و فرض‌های هر نتیجه را نشان می‌دهد.',
+  },
+  features: [
+    {
+      title: { en: 'Architectural calculators', fa: 'محاسبات معماری' },
+      description: {
+        en: 'Deterministic calculations with unit handling. Results list their formulas, steps, warnings and assumptions.',
+        fa: 'محاسبات قطعی با مدیریت واحدها. هر نتیجه همراه با فرمول، مراحل، هشدارها و فرض‌ها نمایش داده می‌شود.',
+      },
+    },
+    {
+      title: { en: 'Project management', fa: 'مدیریت پروژه' },
+      description: {
+        en: 'Projects and subprojects with scheduled tasks, notes, progress reports and an activity timeline.',
+        fa: 'پروژه و زیرپروژه با کارهای زمان‌بندی‌شده، یادداشت، گزارش پیشرفت و خط زمانی فعالیت‌ها.',
+      },
+    },
+    {
+      title: { en: 'Document center', fa: 'مرکز اسناد' },
+      description: {
+        en: 'Private PDF and image previews, text extraction, local OCR, full-text search and version history.',
+        fa: 'پیش‌نمایش خصوصی PDF و تصویر، استخراج متن، OCR محلی، جست‌وجوی متنی و تاریخچه‌ی نسخه‌ها.',
+      },
+    },
+    {
+      title: { en: 'Optional AI assistance', fa: 'دستیار هوش مصنوعی اختیاری' },
+      description: {
+        en: 'Off by default. Every request that leaves the platform needs explicit consent, and saving a conversation needs separate consent.',
+        fa: 'به‌طور پیش‌فرض خاموش است. هر درخواستی که از سامانه خارج شود به رضایت صریح نیاز دارد و ذخیره‌ی گفت‌وگو نیز رضایت جداگانه می‌خواهد.',
+      },
+    },
+  ],
+  architecture: {
+    en: [
+      'Modular Python backend (FastAPI) with PostgreSQL and Redis.',
+      'One React and TypeScript frontend for the browser and the Telegram Mini App.',
+      'Google sign-in, with Telegram as a linked channel instead of a separate account.',
+      'Ownership and authorization enforced in the backend for every private resource.',
+    ],
+    fa: [
+      'سرور ماژولار پایتون (FastAPI) با PostgreSQL و Redis.',
+      'یک رابط کاربری مشترک React و TypeScript برای مرورگر و مینی‌اپ تلگرام.',
+      'ورود با Google؛ تلگرام یک کانال متصل به همان حساب است، نه حسابی جداگانه.',
+      'بررسی مالکیت و مجوز دسترسی در سرور برای هر منبع خصوصی.',
+    ],
+  },
+  stack: {
+    interface: { en: 'Browser and Telegram', fa: 'مرورگر و تلگرام' },
+    signIn: { en: 'Google', fa: 'Google' },
+    server: { en: 'Python API', fa: 'API پایتون' },
+    database: { en: 'PostgreSQL', fa: 'PostgreSQL' },
+  },
+  limitations: {
+    en: [
+      'Do not upload real or confidential project files to the preview.',
+      'Results are preliminary estimates. They do not replace structural design, regulatory approval or a qualified professional.',
+      'Drawing review reads text only. DWG, DXF, IFC, Revit and 3D files are not supported.',
+    ],
+    fa: [
+      'پرونده‌های واقعی یا محرمانه‌ی پروژه را در نسخه‌ی پیش‌نمایش بارگذاری نکنید.',
+      'نتایج، برآورد اولیه هستند و جای طراحی سازه، تأییدیه‌ی قانونی یا نظر متخصص را نمی‌گیرند.',
+      'بررسی نقشه فقط بر پایه‌ی متن است. پرونده‌های DWG، DXF، IFC، Revit و سه‌بعدی پشتیبانی نمی‌شوند.',
+    ],
+  },
+  languages: ['en', 'fa'],
+  accessLabel: { en: 'View the public preview', fa: 'مشاهده‌ی پیش‌نمایش عمومی' },
+  repositoryUrl: 'https://github.com/arazshirafkan/wanger-architect',
+  documentation: {
+    url: 'https://github.com/arazshirafkan/wanger-architect/blob/main/docs/USER_GUIDE.md',
+    label: { en: 'User guide', fa: 'راهنمای کاربر (انگلیسی)' },
+  },
+  support: {
+    url: 'https://github.com/arazshirafkan/wanger-architect/issues/new/choose',
+    label: { en: 'Report a problem or suggest a feature', fa: 'گزارش مشکل یا پیشنهاد قابلیت' },
+  },
+  privacyPolicyUrl: {
+    en: 'https://wanger-architect-public-preview.onrender.com/privacy.html',
+    fa: 'https://wanger-architect-public-preview.onrender.com/privacy.fa.html',
+  },
+  image: {
+    name: { en: 'architect-en', fa: 'architect-fa' },
+    alt: {
+      en: 'Public preview page of Wanger Architect with the headline “Design with clarity” and a notice that sign-in is not open yet.',
+      fa: 'صفحه‌ی پیش‌نمایش عمومی Wanger Architect با یک عنوان بزرگ و اطلاعیه‌ی باز نبودن ورود.',
+    },
+    caption: {
+      en: 'The public preview page, captured on 25 December 2026.',
+      fa: 'صفحه‌ی پیش‌نمایش عمومی، ثبت‌شده در ۴ دی ۱۴۰۵.',
+    },
+    width: 1280,
+    height: 800,
+  },
+  lastVerified: '2026-12-25',
+};
