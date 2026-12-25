@@ -30,7 +30,20 @@ export default defineConfig({
     { name: 'http', testMatch: ONCE, use: { ...devices['Desktop Chrome'] } },
     { name: 'chromium-desktop', testIgnore: ONCE, use: { ...devices['Desktop Chrome'] } },
     { name: 'chromium-mobile', testIgnore: ONCE, use: { ...devices['Pixel 7'] } },
-    { name: 'firefox-desktop', testIgnore: ONCE, use: { ...devices['Desktop Firefox'] } },
+    {
+      name: 'firefox-desktop',
+      testIgnore: ONCE,
+      use: {
+        ...devices['Desktop Firefox'],
+        launchOptions: {
+          // Firefox moves a page with a Cross-Origin-Opener-Policy header to another process, and
+          // Playwright then sometimes misses the load event of a page that did load
+          // (https://bugzilla.mozilla.org/show_bug.cgi?id=1706353). The header itself is still
+          // sent, and server.spec.ts checks it.
+          firefoxUserPrefs: { 'browser.tabs.remote.useCrossOriginOpenerPolicy': false },
+        },
+      },
+    },
     { name: 'webkit-desktop', testIgnore: ONCE, use: { ...devices['Desktop Safari'] } },
     { name: 'webkit-mobile', testIgnore: ONCE, use: { ...devices['iPhone 15'] } },
   ],
