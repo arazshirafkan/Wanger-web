@@ -192,10 +192,10 @@ const entries: readonly Update[] = [
         heading: { en: 'Still open', fa: 'کارهای باقی‌مانده' },
         paragraphs: {
           en: [
-            'A live test with two separate accounts, a backup recovery exercise and a legal and privacy review remain. Until they are complete, please use invented data only.',
+            'A live test with two separate accounts, a backup recovery exercise and a legal and privacy review remain. Until they are complete, MedTrack must not be used for real health information.',
           ],
           fa: [
-            'آزمون زنده با دو حساب جداگانه، تمرین بازیابی پشتیبان و بازبینی حقوقی و حریم خصوصی باقی مانده است. تا پایان این کارها فقط از داده‌ی ساختگی استفاده کنید.',
+            'آزمون زنده با دو حساب جداگانه، تمرین بازیابی پشتیبان و بازبینی حقوقی و حریم خصوصی باقی مانده است. تا پایان این کارها نباید از MedTrack برای اطلاعات واقعی سلامت استفاده شود.',
           ],
         },
       },

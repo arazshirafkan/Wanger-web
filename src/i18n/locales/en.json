@@ -204,7 +204,8 @@
     "noResources": "No public documentation yet. For general questions, see the contact page.",
     "generalContact": "Contact Wanger",
     "other": "Other products",
-    "metaTitle": "{{name}}: {{category}}"
+    "metaTitle": "{{name}}: {{category}}",
+    "metaDescription": "{{summary}} Status: {{status}}."
   },
   "platform": {
     "metaTitle": "Platform and architecture | Wanger",

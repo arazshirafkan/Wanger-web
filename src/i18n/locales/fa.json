@@ -204,7 +204,8 @@
     "noResources": "هنوز مستندات عمومی وجود ندارد. برای پرسش‌های عمومی صفحه‌ی تماس را ببینید.",
     "generalContact": "تماس با Wanger",
     "other": "محصولات دیگر",
-    "metaTitle": "{{name}}: {{category}}"
+    "metaTitle": "{{name}}: {{category}}",
+    "metaDescription": "{{summary}} وضعیت: {{status}}."
   },
   "platform": {
     "metaTitle": "پلتفرم و معماری | Wanger",

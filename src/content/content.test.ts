@@ -76,6 +76,21 @@ describe('product registry', () => {
     expect(medtrack?.limitations.en.join()).toContain('not a medical device');
   });
 
+  it('always warns against private data in Couples and names the missing protection', () => {
+    const couples = products.find(({ id }) => id === 'couples');
+    expect(couples?.status).toBe('in-development');
+    expect(couples?.accessLabel).toBeNull();
+    // The note is on every card, the limitations are at the top of the product page.
+    expect(couples?.statusNote.en).toMatch(/^Not ready for private or sensitive information/);
+    expect(couples?.statusNote.fa).toMatch(/^برای اطلاعات خصوصی یا حساس آماده نیست/);
+    expect(couples?.limitations.en[0]).toMatch(/^Do not enter private or sensitive information/);
+    expect(couples?.limitations.fa[0]).toMatch(/^اطلاعات خصوصی یا حساس وارد نکنید/);
+    const limitations = couples?.limitations.en.join(' ');
+    expect(limitations).toContain('no personal sign-in');
+    expect(limitations).toContain('Anyone who has the link');
+    expect(limitations).toContain('cannot delete');
+  });
+
   it('does not list features or an address for a planned product', () => {
     for (const product of products.filter(({ status }) => status === 'planned')) {
       expect(product.features).toEqual([]);

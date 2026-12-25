@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { LANGUAGES } from '@/config/languages';
 import type { SiteConfig } from '@/config/site';
+import { products } from '@/content/products';
 import { getI18n } from '@/i18n';
 import type { TFunction } from 'i18next';
 import { buildHeaders, buildRobots, buildSecurityTxt, buildSitemap } from './files';
@@ -59,12 +60,20 @@ describe('document head', () => {
     expect(html).toContain('https://www.example.com/images/social-fa.png');
   });
 
-  it('does not call a planned product software', () => {
-    expect(renderHead(getHead('/products/platform', 'en', t.en, production))).toContain(
-      '"WebPage"',
+  it('describes only a product that people can use as software', () => {
+    for (const { slug, features } of products) {
+      const available = features.some(({ status }) => status === 'available');
+      const head = renderHead(getHead(`/products/${slug}`, 'en', t.en, production));
+      expect(head, slug).toContain(available ? '"SoftwareApplication"' : '"WebPage"');
+    }
+  });
+
+  it('puts the product status in the description that search results show', () => {
+    expect(getPageMeta('/products/couples', 'en', t.en).description).toMatch(
+      /Status: In development\.$/,
     );
-    expect(renderHead(getHead('/products/architect', 'en', t.en, production))).toContain(
-      '"SoftwareApplication"',
+    expect(getPageMeta('/products/platform', 'fa', t.fa).description).toMatch(
+      /وضعیت: برنامه‌ریزی‌شده\.$/,
     );
   });
 

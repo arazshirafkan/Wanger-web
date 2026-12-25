@@ -113,3 +113,54 @@ test('every internal link and anchor leads somewhere', async ({ request }) => {
     }
   }
 });
+
+test('home, directory and product page agree on every product', async ({ page }) => {
+  for (const [prefix, home] of [
+    ['', '/'],
+    ['/fa', '/fa'],
+  ] as const) {
+    await page.goto(`${PREVIEW_URL}${prefix}/products`);
+    const rows = await page.getByRole('main').locator('ul > li').all();
+    expect(rows).toHaveLength(6);
+    const listed = await Promise.all(
+      rows.map(async (row) => ({
+        url: (await row.getByRole('link').getAttribute('href')) ?? '',
+        text: await row.innerText(),
+      })),
+    );
+    await page.goto(`${PREVIEW_URL}${home}`);
+    // The hero graphic comes first; the cards and rows with the notes follow.
+    const hero = page.getByRole('main').locator('section').first();
+    const homeText = await page.getByRole('main').innerText();
+    const heroTexts = new Map<string, string>();
+    for (const { url } of listed) {
+      heroTexts.set(url, await hero.locator(`a[href="${url}"]`).innerText());
+    }
+
+    for (const { url, text } of listed) {
+      await page.goto(`${PREVIEW_URL}${url}`);
+      const facts = page.locator('section[aria-labelledby="product-facts"]');
+      const status = await facts.locator('dd').first().innerText();
+      const note = await page.getByRole('main').locator('h2 + p').first().innerText();
+      expect(text, url).toContain(status);
+      expect(text, url).toContain(note);
+      expect(heroTexts.get(url), url).toContain(status);
+      if (!url.endsWith('/platform')) expect(homeText, url).toContain(note);
+      const description = await attribute(page, 'meta[name="description"]', 'content');
+      expect(description, url).toContain(status);
+      expect(await attribute(page, 'meta[property="og:description"]', 'content')).toBe(description);
+    }
+  }
+});
+
+test('nothing offers Couples or MedTrack for use', async ({ request }) => {
+  for (const url of pageUrls) {
+    const html = await (await request.get(`${PREVIEW_URL}${url}`)).text();
+    for (const [, href = ''] of html.matchAll(
+      /<a [^>]*?href="(https?:[^"]*(?:couples|medtrack|t\.me)[^"]*)"/gi,
+    )) {
+      // Source code, documentation and the published privacy notice are the only outside links.
+      expect(href, url).toMatch(/^https:\/\/github\.com\/|\/privacy\.html$/);
+    }
+  }
+});

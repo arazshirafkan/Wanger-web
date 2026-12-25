@@ -118,6 +118,15 @@ for (const [slug, access] of [
   });
 }
 
+test('the Couples warning is visible without scrolling on a large screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/products/couples');
+  await expect(page.getByText('Do not enter private or sensitive information')).toBeInViewport();
+  await expect(page.getByText('Anyone who has the link')).toBeInViewport();
+  await page.goto('/fa/products/couples');
+  await expect(page.getByText('اطلاعات خصوصی یا حساس وارد نکنید')).toBeInViewport();
+});
+
 test('the health warning is visible without scrolling on a large screen', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/products/medtrack');

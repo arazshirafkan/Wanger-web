@@ -67,7 +67,11 @@ export function getPageMeta(path: string, language: Language, t: TFunction): Pag
           name: product.name,
           category: t(`category.${product.category}`),
         }),
-        description: product.summary[language],
+        // Search results and link previews show this text alone, so it carries the status too.
+        description: t('product.metaDescription', {
+          summary: product.summary[language],
+          status: t(`status.${product.status}`),
+        }),
         kind: 'product',
         product,
       };

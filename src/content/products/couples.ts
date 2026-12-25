@@ -7,8 +7,8 @@ export const couples: Product = {
   category: 'relationships',
   status: 'in-development',
   statusNote: {
-    en: 'The Mini App and bot exist as code without automated tests. We have not confirmed that they work together in public.',
-    fa: 'مینی‌اپ و ربات به‌صورت کد وجود دارند، اما آزمون خودکار ندارند و کارکرد عمومی آن‌ها را تأیید نکرده‌ایم.',
+    en: 'Not ready for private or sensitive information. It has no personal sign-in.',
+    fa: 'برای اطلاعات خصوصی یا حساس آماده نیست و ورود شخصی ندارد.',
   },
   summary: {
     en: 'A shared space in Telegram, in development, for two people to share moods, dates and memories.',
@@ -76,21 +76,23 @@ export const couples: Product = {
   },
   stack: {
     interface: { en: 'Telegram Mini App', fa: 'مینی‌اپ تلگرام' },
-    signIn: { en: 'Private pairing link', fa: 'پیوند خصوصی دونفره' },
+    signIn: { en: 'None, one shared link', fa: 'ندارد، یک پیوند مشترک' },
     server: { en: 'Python bot', fa: 'ربات پایتون' },
     database: { en: 'PostgreSQL', fa: 'PostgreSQL' },
   },
   limitations: {
     en: [
-      'There is no personal sign-in. Anyone who has the link to a couple’s space may be able to read and change what is in it.',
-      'The app also has optional menstrual-cycle tracking. That is sensitive health information: do not enter it until personal sign-in exists.',
-      'You cannot delete all your data from inside the app yet.',
+      'Do not enter private or sensitive information. That includes the optional menstrual-cycle tracking, which is health information.',
+      'There is no personal sign-in. Anyone who has the link to a couple’s space can read and change what is in it, and a link can be forwarded.',
+      'You cannot delete the shared space and all of its data yourself.',
+      'The Mini App and bot have no automated tests, and we have not confirmed that they work in public.',
       'The app interface is in English and the bot writes in Persian.',
     ],
     fa: [
-      'ورود شخصی وجود ندارد. هر کسی که پیوند فضای مشترک را داشته باشد شاید بتواند محتوای آن را بخواند و تغییر دهد.',
-      'برنامه امکان اختیاری ثبت چرخه‌ی قاعدگی هم دارد. این اطلاعات حساس سلامت است؛ تا زمانی که ورود شخصی آماده نشده، آن را وارد نکنید.',
-      'هنوز نمی‌توانید همه‌ی داده‌هایتان را از داخل برنامه حذف کنید.',
+      'اطلاعات خصوصی یا حساس وارد نکنید. ثبت اختیاری چرخه‌ی قاعدگی هم شامل همین هشدار است، چون اطلاعات سلامت است.',
+      'ورود شخصی وجود ندارد. هر کسی که پیوند فضای مشترک را داشته باشد می‌تواند محتوای آن را بخواند و تغییر دهد؛ پیوند هم قابل فرستادن برای دیگران است.',
+      'خودتان نمی‌توانید فضای مشترک و همه‌ی داده‌های آن را حذف کنید.',
+      'مینی‌اپ و ربات آزمون خودکار ندارند و کارکرد عمومی آن‌ها را تأیید نکرده‌ایم.',
       'رابط برنامه انگلیسی است و ربات به فارسی پیام می‌دهد.',
     ],
   },

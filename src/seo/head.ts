@@ -1,5 +1,4 @@
 import type { TFunction } from 'i18next';
-import { getProductUrl } from '@/config/destinations';
 import { LANGUAGE_INFO, LANGUAGES, DEFAULT_LANGUAGE, type Language } from '@/config/languages';
 import { localizePath } from '@/config/routes';
 import type { SiteConfig } from '@/config/site';
@@ -24,15 +23,15 @@ const link = (attributes: Record<string, string>): HeadTag => ({ tag: 'link', at
 
 function getStructuredData(page: PageMeta, language: Language, url: string | null): object | null {
   const context = { '@context': 'https://schema.org', inLanguage: language };
-  // A planned product is not software yet, so it is described as an ordinary page.
-  if (page.product && page.product.status !== 'planned') {
-    const productUrl = getProductUrl(page.product.id);
+  // Search engines may present an application as something to use. Only a product with a feature that
+  // is available today is described as one; the others are ordinary pages.
+  if (page.product?.features.some(({ status }) => status === 'available')) {
     return {
       ...context,
       '@type': 'SoftwareApplication',
       name: page.product.name,
       description: page.description,
-      ...(productUrl && { url: productUrl }),
+      ...(url && { url }),
     };
   }
   if (page.update) {
