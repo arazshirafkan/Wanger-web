@@ -7,12 +7,12 @@ export const couples: Product = {
   category: 'relationships',
   status: 'in-development',
   statusNote: {
-    en: 'The Telegram Mini App and bot exist in code. A public address has not been confirmed.',
-    fa: 'کد مینی‌اپ و ربات تلگرام آماده است، اما نشانی عمومی آن هنوز تأیید نشده.',
+    en: 'The Mini App and bot exist as code without automated tests. We have not confirmed that they work together in public.',
+    fa: 'مینی‌اپ و ربات به‌صورت کد وجود دارند، اما آزمون خودکار ندارند و کارکرد عمومی آن‌ها را تأیید نکرده‌ایم.',
   },
   summary: {
-    en: 'A private space in Telegram where two people share moods, dates and memories.',
-    fa: 'فضایی خصوصی در تلگرام برای دو نفر؛ حال‌وهوا، تاریخ‌های مهم و خاطره‌ها.',
+    en: 'A shared space in Telegram, in development, for two people to share moods, dates and memories.',
+    fa: 'فضایی مشترک در تلگرام و در دست توسعه، تا دو نفر حال‌وهوا، تاریخ‌ها و خاطره‌ها را با هم داشته باشند.',
   },
   overview: {
     en: 'Wanger Couples pairs a Telegram Mini App with a bot. The app holds the shared space, and the bot delivers reminders and a daily question to both partners.',
@@ -24,31 +24,43 @@ export const couples: Product = {
   },
   features: [
     {
+      status: 'in-development',
       title: { en: 'Status and mood', fa: 'وضعیت و حال‌وهوا' },
       description: {
-        en: 'Share a mood, an activity and a short note. The bot tells your partner.',
-        fa: 'حال‌وهوا، فعالیت و یک یادداشت کوتاه را به اشتراک بگذارید تا ربات به شریکتان خبر بدهد.',
+        en: 'Share a mood, an activity and a short note, which the bot passes on to your partner.',
+        fa: 'حال‌وهوا، فعالیت و یک یادداشت کوتاه را به اشتراک بگذارید تا ربات آن را به شریک شما برساند.',
       },
     },
     {
+      status: 'in-development',
       title: { en: 'Important dates', fa: 'تاریخ‌های مهم' },
       description: {
         en: 'Birthdays and anniversaries, with reminders a week before, a day before and on the day.',
-        fa: 'تولدها و سالگردها با یادآوری یک هفته قبل، یک روز قبل و در همان روز.',
+        fa: 'تولدها و سالگردها، با یادآوری یک هفته قبل، یک روز قبل و در همان روز.',
       },
     },
     {
+      status: 'in-development',
       title: { en: 'Daily question', fa: 'پرسش روزانه' },
       description: {
-        en: 'One question a day. Answers stay hidden until both people have replied.',
-        fa: 'هر روز یک پرسش. پاسخ‌ها تا وقتی هر دو نفر جواب نداده‌اند پنهان می‌مانند.',
+        en: 'One question a day. The bot shows the answers once both people have replied.',
+        fa: 'هر روز یک پرسش. ربات پاسخ‌ها را وقتی نشان می‌دهد که هر دو نفر جواب داده باشند.',
       },
     },
     {
+      status: 'in-development',
       title: { en: 'Shared diary', fa: 'دفترچه‌ی مشترک' },
       description: {
         en: 'Entries that both partners can read and add to.',
         fa: 'یادداشت‌هایی که هر دو نفر می‌توانند بخوانند و به آن اضافه کنند.',
+      },
+    },
+    {
+      status: 'planned',
+      title: { en: 'Personal sign-in', fa: 'ورود شخصی' },
+      description: {
+        en: 'Today the pairing link is the only key to a couple’s space. Accounts for each person are not built.',
+        fa: 'امروز پیوند دونفره تنها کلید فضای مشترک است. حساب جداگانه برای هر نفر ساخته نشده.',
       },
     },
   ],
@@ -70,13 +82,15 @@ export const couples: Product = {
   },
   limitations: {
     en: [
-      'Individual account sign-in is not implemented. The link to a couple’s space must be kept secret.',
-      'Avoid storing highly sensitive information until account access controls are in place.',
+      'There is no personal sign-in. Anyone who has the link to a couple’s space may be able to read and change what is in it.',
+      'The app also has optional menstrual-cycle tracking. That is sensitive health information: do not enter it until personal sign-in exists.',
+      'You cannot delete all your data from inside the app yet.',
       'The app interface is in English and the bot writes in Persian.',
     ],
     fa: [
-      'ورود با حساب شخصی هنوز پیاده‌سازی نشده است. پیوند فضای مشترک باید محرمانه بماند.',
-      'تا زمان آماده شدن کنترل دسترسی حساب‌ها، اطلاعات بسیار حساس را ذخیره نکنید.',
+      'ورود شخصی وجود ندارد. هر کسی که پیوند فضای مشترک را داشته باشد شاید بتواند محتوای آن را بخواند و تغییر دهد.',
+      'برنامه امکان اختیاری ثبت چرخه‌ی قاعدگی هم دارد. این اطلاعات حساس سلامت است؛ تا زمانی که ورود شخصی آماده نشده، آن را وارد نکنید.',
+      'هنوز نمی‌توانید همه‌ی داده‌هایتان را از داخل برنامه حذف کنید.',
       'رابط برنامه انگلیسی است و ربات به فارسی پیام می‌دهد.',
     ],
   },

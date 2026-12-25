@@ -7,8 +7,8 @@ export const hub: Product = {
   category: 'infrastructure',
   status: 'in-development',
   statusNote: {
-    en: 'The core service is built and tested. It has no public interface.',
-    fa: 'هسته‌ی سرویس ساخته و آزموده شده است، اما رابط عمومی ندارد.',
+    en: 'The first two of ten planned phases are written and pass their automated tests. It is not open to the public.',
+    fa: 'دو فاز نخست از ده فاز برنامه نوشته شده و آزمون‌های خودکارشان موفق است. برای عموم باز نیست.',
   },
   summary: {
     en: 'A central service for plans, entitlements and health across independent Wanger products.',
@@ -24,31 +24,51 @@ export const hub: Product = {
   },
   features: [
     {
+      status: 'built',
       title: { en: 'Plans and entitlements', fa: 'پلن‌ها و مجوزها' },
       description: {
         en: 'Checks what a user may do in a product, including daily and monthly quotas.',
-        fa: 'بررسی اینکه کاربر در هر محصول به چه چیزی دسترسی دارد، از جمله سهمیه‌ی روزانه و ماهانه.',
+        fa: 'بررسی می‌کند هر کاربر در یک محصول چه کاری مجاز است، همراه با سهمیه‌ی روزانه و ماهانه.',
       },
     },
     {
+      status: 'built',
       title: { en: 'Service identities', fa: 'هویت سرویس‌ها' },
       description: {
-        en: 'Each product has its own token with limited scopes, which can be rotated or revoked.',
-        fa: 'هر محصول توکن خود را با دامنه‌ی دسترسی محدود دارد که می‌توان آن را تعویض یا باطل کرد.',
+        en: 'Each product gets its own token with limited scopes, which can be rotated or revoked.',
+        fa: 'هر محصول توکن خودش را با دسترسی محدود می‌گیرد و این توکن قابل تعویض یا لغو است.',
       },
     },
     {
+      status: 'built',
       title: { en: 'Product health', fa: 'سلامت محصولات' },
       description: {
         en: 'Products send heartbeats, and the Hub marks a service that has gone silent.',
-        fa: 'محصولات سیگنال فعالیت می‌فرستند و Hub سرویسی را که خاموش شده مشخص می‌کند.',
+        fa: 'محصولات پیام سلامت می‌فرستند و Hub سرویسی را که ساکت شده علامت می‌زند.',
       },
     },
     {
+      status: 'built',
       title: { en: 'Audit trail', fa: 'ثبت رویدادها' },
       description: {
-        en: 'Administrative changes are written to a log that cannot be edited afterwards.',
-        fa: 'تغییرات مدیریتی در گزارشی ثبت می‌شوند که بعداً قابل ویرایش نیست.',
+        en: 'Administrative changes are written to a log that accepts new entries but no edits.',
+        fa: 'تغییرات مدیریتی در گزارشی ثبت می‌شود که فقط ورودی تازه می‌پذیرد و ویرایش نمی‌شود.',
+      },
+    },
+    {
+      status: 'planned',
+      title: { en: 'User bot, support and payments', fa: 'ربات کاربران، پشتیبانی و پرداخت' },
+      description: {
+        en: 'A Telegram bot, support tickets, feedback, payments and an admin panel are later phases.',
+        fa: 'ربات تلگرام، تیکت پشتیبانی، بازخورد، پرداخت و پنل مدیریت در فازهای بعدی هستند.',
+      },
+    },
+    {
+      status: 'planned',
+      title: { en: 'Connecting Wanger products', fa: 'اتصال محصولات Wanger' },
+      description: {
+        en: 'No product uses the Hub yet.',
+        fa: 'هنوز هیچ محصولی از Hub استفاده نمی‌کند.',
       },
     },
   ],

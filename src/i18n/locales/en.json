@@ -38,9 +38,7 @@
     "lastVerified": "Checked against the project on {{date}}",
     "published": "Published",
     "important": "Before you start",
-    "implemented": "Available today",
-    "inProgress": "In progress",
-    "planned": "Planned"
+    "implemented": "Available today"
   },
   "status": {
     "label": "Status",
@@ -50,6 +48,12 @@
     "beta": "Beta",
     "live": "Live",
     "maintenance": "Maintenance"
+  },
+  "featureStatus": {
+    "available": "Available now",
+    "built": "Built, not open to the public",
+    "in-development": "In development",
+    "planned": "Planned"
   },
   "category": {
     "label": "Category",
@@ -81,7 +85,7 @@
       },
       "unified": {
         "title": "One standard",
-        "body": "Design, language support and security follow the same rules everywhere."
+        "body": "Design, language support and security aim for the same rules in every product."
       },
       "global": {
         "title": "Built for more than one language",
@@ -89,7 +93,7 @@
       }
     },
     "productsTitle": "Products in progress",
-    "productsLead": "These have the most to see today. The rest of the ecosystem is one step behind.",
+    "productsLead": "These have the most to see today. None is ready for everyday use yet.",
     "productsAll": "See all products",
     "architectureTitle": "Separate foundations, shared rules",
     "architectureLead": "If one product has a problem, the others keep working. That is why each keeps its own code and its own data.",
@@ -98,7 +102,7 @@
     "engineering": {
       "evidence": {
         "title": "Evidence before claims",
-        "body": "A feature counts as done when a test or a real check shows it works. This website follows the same rule."
+        "body": "A feature counts as done when a test or a real check shows it works. Until then, this website says so."
       },
       "simple": {
         "title": "Simple systems first",
@@ -109,15 +113,15 @@
         "body": "Products are built on open-source technology, so they are not tied to a single supplier."
       },
       "bilingual": {
-        "title": "Two languages from the first line",
-        "body": "Text, dates, numbers and layout are planned for Persian and English together."
+        "title": "Planned for two languages",
+        "body": "We plan text, dates, numbers and layout for Persian and English together. Some products still have an interface in one language only."
       }
     },
     "trustTitle": "Trust starts with saying what is not finished",
     "trustBody": "Every product page lists its current limits. If something is not ready for your real data, the page says so before it offers a link.",
     "trustPoints": {
-      "consent": "External AI processing is off until you agree to it.",
-      "isolation": "No product can read another product’s database.",
+      "consent": "Our products are designed to ask before they send your content to an outside AI provider.",
+      "isolation": "Each product keeps its data in its own database.",
       "tracking": "This website has no analytics, no advertising and no cookies."
     },
     "trustLink": "Privacy and security principles",
@@ -127,7 +131,7 @@
       "now": {
         "stage": "Now",
         "title": "Finish what exists",
-        "body": "Complete the open security, backup and acceptance checks for products that already run."
+        "body": "Complete the open security, backup and acceptance checks for the products that already have working code."
       },
       "next": {
         "stage": "Next",
@@ -151,7 +155,7 @@
     "server": "Server",
     "database": "Database",
     "standards": "Design, language and security standards",
-    "standardsState": "Shared today",
+    "standardsState": "Shared goal",
     "hub": "Wanger Hub: plans, entitlements, health",
     "hubState": "In development",
     "identity": "Wanger ID and public APIs",
@@ -159,9 +163,9 @@
   },
   "products": {
     "metaTitle": "Products | Wanger",
-    "metaDescription": "The full directory of Wanger products with their purpose, category and verified release status.",
+    "metaDescription": "The full directory of Wanger products with their purpose, category and current release status.",
     "title": "Products",
-    "lead": "Every Wanger product, with a status taken from the project itself.",
+    "lead": "Every Wanger product, with a status we checked against the project itself.",
     "search": "Search products",
     "searchPlaceholder": "Name or topic",
     "filterCategory": "Category",
@@ -175,7 +179,7 @@
     "statusGuideTitle": "What each status means",
     "statusGuide": {
       "planned": "The idea is defined. There is nothing to use yet.",
-      "in-development": "Working software exists, but it is not open to the public.",
+      "in-development": "Software exists, but it is not open to the public as a finished service.",
       "beta": "Open for evaluation, with known gaps. Not for important data.",
       "live": "Released and supported for everyday use.",
       "maintenance": "Released, and temporarily limited while work is done."
@@ -184,8 +188,8 @@
   "product": {
     "overview": "Overview",
     "purpose": "Why it exists",
-    "features": "What it does",
-    "featuresNote": "These capabilities exist in the project’s source code today.",
+    "features": "What it does, and how far it is",
+    "featuresNote": "Each item has its own status, checked against the project’s source code and tests.",
     "noFeatures": "There are no capabilities to list yet. This page will be updated when work begins.",
     "architecture": "How it is built",
     "facts": "Facts",
@@ -218,7 +222,7 @@
       },
       "hub": {
         "name": "Wanger Hub",
-        "detail": "The core service and its API are built and tested. No product is connected yet."
+        "detail": "Its core and API are written and pass their automated tests. It is not open to the public, and no product is connected."
       },
       "identity": {
         "name": "Wanger ID",
@@ -235,15 +239,15 @@
     },
     "independenceTitle": "One product, one stack",
     "independenceBody": "Each product can be released, paused or moved without asking the others. The cost is some repeated work. The benefit is that a fault or a breach stays inside one product.",
-    "infrastructureTitle": "Shared principles for infrastructure",
+    "infrastructureTitle": "Principles for infrastructure",
     "infrastructure": {
       "replaceable": {
         "title": "Replaceable suppliers",
-        "body": "Hosting, storage and AI providers sit behind a clear boundary so they can be changed."
+        "body": "Hosting, storage and AI providers should sit behind a clear boundary, so they can be changed."
       },
       "contracts": {
         "title": "Contracts, not shortcuts",
-        "body": "Products talk to shared services through documented APIs and never through another database."
+        "body": "Products will talk to shared services through documented APIs, never through another product’s database."
       },
       "graceful": {
         "title": "Useful when something is down",
@@ -251,7 +255,7 @@
       },
       "automation": {
         "title": "Checked automatically",
-        "body": "Code changes run through automated tests before they are merged."
+        "body": "Code changes should pass automated tests before they are merged. Couples does not have such tests yet."
       }
     },
     "identityTitle": "Wanger ID, when it is ready",
@@ -264,7 +268,7 @@
       "exit": "You can unlink a product or delete the account."
     },
     "securityTitle": "Security boundaries",
-    "securityBody": "Requests between products are treated like requests from the internet: authenticated, limited to what they need, and recorded.",
+    "securityBody": "Requests between products are to be treated like requests from the internet: authenticated, limited to what they need, and recorded.",
     "scaleTitle": "Growing without rewriting",
     "scaleBody": "Services start small and modular. A part is separated only when it needs different scaling, technology or isolation.",
     "cta": "See the products"
@@ -290,7 +294,7 @@
       },
       "careful": {
         "title": "Slow down where it matters",
-        "body": "Health records, private messages and client drawings get more checks than a landing page."
+        "body": "Health records, private messages and client drawings need more checks than a landing page."
       },
       "assist": {
         "title": "AI assists, people decide",
@@ -310,9 +314,9 @@
   },
   "trust": {
     "metaTitle": "Trust & Security | Wanger",
-    "metaDescription": "Wanger’s privacy principles, security architecture and process for reporting a vulnerability.",
+    "metaDescription": "Wanger’s privacy and security principles, what is still unfinished, and the state of vulnerability reporting.",
     "title": "Trust & Security",
-    "lead": "What we do to protect people, what is still unfinished, and how to tell us about a problem.",
+    "lead": "The rules we work to, what is still unfinished, and what to do if you find a problem.",
     "certificationTitle": "No certifications to show",
     "certificationBody": "Wanger holds no security or compliance certification, and no outside auditor has reviewed its products. If that changes, the evidence will be published here.",
     "privacyTitle": "Privacy principles",
@@ -323,25 +327,25 @@
       },
       "consent": {
         "title": "Ask first",
-        "body": "Sending content to an outside AI provider needs explicit consent."
+        "body": "Sending content to an outside AI provider should need explicit consent."
       },
       "control": {
         "title": "Let people leave",
-        "body": "Export and deletion belong in the plan for every product. MedTrack already includes both."
+        "body": "Export and deletion belong in the plan for every product. No product offers both as a confirmed, public feature yet."
       }
     },
     "dataTitle": "Data protection",
     "dataBody": "Each product keeps its data in its own database. Products differ in maturity, so check the limits listed on a product’s page before you enter anything personal.",
     "dataLink": "Check a product’s limits",
-    "architectureTitle": "Security architecture",
+    "architectureTitle": "Security rules we work to",
     "architecture": {
-      "server": "Access is checked on the server for every private record. Hiding a button is not protection.",
-      "secrets": "Secret keys stay out of source code and out of the browser.",
-      "least": "Services receive the narrowest permissions that let them work.",
+      "server": "Access to private records must be checked on the server. Hiding a button is not protection.",
+      "secrets": "Secret keys must stay out of source code and out of the browser.",
+      "least": "Services should receive the narrowest permissions that let them work.",
       "logs": "Logs must not contain passwords, tokens or private content."
     },
-    "developmentTitle": "Responsible development",
-    "developmentBody": "Changes are tested automatically, dependencies are checked for known vulnerabilities, and features with real risk stay off until they are reviewed.",
+    "developmentTitle": "Where we stand",
+    "developmentBody": "Architect, MedTrack, Academy and the Hub have automated tests. Couples has none yet, and no personal sign-in. Security work is still open in every product, and its page lists what matters to you.",
     "websiteTitle": "This website",
     "websiteBody": "It is a set of static pages. It has no accounts, database, analytics or third-party scripts. Your language choice is stored only in your browser.",
     "reportTitle": "Report a vulnerability",
@@ -350,11 +354,12 @@
       "protect": "Use test data. Do not open, change or share other people’s information.",
       "wait": "Give us reasonable time to fix the problem before you publish details."
     },
-    "reportEmail": "Send reports to {{email}}.",
-    "reportPendingTitle": "A private reporting address is being set up",
-    "reportPendingBody": "Until it is ready, open an issue that asks for private contact. Do not include any details of the vulnerability, because issues are public.",
+    "reportEmail": "Send reports to",
+    "reportPendingTitle": "There is no private reporting channel yet",
+    "reportPendingBody": "Please do not publish the details of a vulnerability. You can open an issue that only asks for private contact, without saying what you found, because issues are public. We cannot promise a reply time.",
     "reportPendingLink": "Ask for private contact",
-    "legalTitle": "Policies"
+    "legalTitle": "Policies",
+    "architectureNote": "These are goals, not a description of every product. The next section says where we stand."
   },
   "updates": {
     "metaTitle": "Updates | Wanger",
@@ -382,14 +387,14 @@
     "lead": "Choose the route that fits your question.",
     "generalTitle": "General enquiries",
     "unavailableTitle": "A general contact address is not available yet",
-    "unavailableBody": "We will publish it here when a monitored mailbox exists. Until then we would rather show no form than one that loses your message.",
+    "unavailableBody": "No monitored mailbox exists yet, so there is no form here. A form would only lose your message.",
     "productTitle": "Product problems and suggestions",
     "productBody": "These products accept public reports. Do not include personal or confidential information.",
     "securityTitle": "Security issues",
     "securityBody": "Please do not describe a vulnerability in public. The Trust & Security page explains what to do.",
     "securityLink": "How to report a vulnerability",
     "form": {
-      "intro": "This form opens your own email app with the message filled in. Nothing is sent from this website.",
+      "intro": "This form prepares a message in your own email app. This website does not send, receive or store it: you send it yourself from that app.",
       "name": "Your name",
       "topic": "Topic",
       "topics": {
@@ -404,9 +409,13 @@
       "errorName": "Enter your name.",
       "errorNameLong": "Use a name of {{max}} characters or fewer.",
       "errorMessage": "Write a message of {{min}} to {{max}} characters.",
-      "openedTitle": "Your email app should now be open",
-      "openedBody": "The message is not sent until you send it there. If nothing opened, write to {{email}}.",
-      "greeting": "From: {{name}}"
+      "openedTitle": "Not sent yet: check your email app",
+      "openedBody": "We asked your browser to open your email app. The message goes out only when you press send there. If nothing opened, copy the message and send it to the address above from any email service.",
+      "greeting": "From: {{name}}",
+      "direct": "Or write directly to",
+      "copy": "Copy the message",
+      "copied": "Message copied.",
+      "copyFailed": "Copying did not work. Select the text in the message field and copy it by hand."
     }
   },
   "legal": {

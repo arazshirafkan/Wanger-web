@@ -24,31 +24,59 @@ export const academy: Product = {
   },
   features: [
     {
+      status: 'available',
       title: { en: 'Traceable research', fa: 'پژوهش قابل ردیابی' },
       description: {
-        en: 'Bilingual scholarly search, a reusable source catalogue, and claims linked to page-level evidence.',
-        fa: 'جست‌وجوی علمی دوزبانه، فهرست منابع قابل استفاده‌ی مجدد و ادعاهایی که به شواهدِ در سطح صفحه پیوند خورده‌اند.',
+        en: 'Scholarly search in Persian and English, a reusable source catalogue, and claims linked to page-level evidence.',
+        fa: 'جست‌وجوی علمی به فارسی و انگلیسی، فهرست منابع قابل استفاده‌ی مجدد و ادعاهایی که به شواهدِ در سطح صفحه پیوند خورده‌اند.',
       },
     },
     {
+      status: 'available',
       title: { en: 'Scripts and editorial review', fa: 'متن و بازبینی تحریریه' },
       description: {
         en: 'Outline-based scripts, immutable revisions, and checks for evidence gaps, contradictions and repetition.',
-        fa: 'متن بر پایه‌ی طرح کلی، نسخه‌های تغییرناپذیر و بررسی کمبود شواهد، تناقض و تکرار.',
+        fa: 'متن‌های مبتنی بر طرح کلی، نسخه‌های تغییرناپذیر و بررسی کمبود شواهد، تناقض و تکرار.',
       },
     },
     {
+      status: 'available',
       title: { en: 'Narration and subtitles', fa: 'روایت و زیرنویس' },
       description: {
-        en: 'Pronunciation review, optional Persian and English speech, and SRT and WebVTT subtitle export.',
-        fa: 'بازبینی تلفظ، تولید اختیاری گفتار فارسی و انگلیسی و خروجی زیرنویس SRT و WebVTT.',
+        en: 'Synthetic Persian and English speech through the free eSpeak NG program, and SRT and WebVTT subtitles that you time and approve yourself.',
+        fa: 'گفتار مصنوعی فارسی و انگلیسی با برنامه‌ی رایگان eSpeak NG و زیرنویس SRT و WebVTT که زمان‌بندی و تأیید آن با خودتان است.',
       },
     },
     {
+      status: 'available',
       title: { en: 'Local video rendering', fa: 'رندر محلی ویدئو' },
       description: {
-        en: 'Storyboards, rights tracking for every asset, motion graphics and MP4 rendering on your own machine.',
-        fa: 'استوری‌بورد، پیگیری حقوق هر دارایی تصویری، موشن‌گرافیک و رندر MP4 روی رایانه‌ی خودتان.',
+        en: 'Storyboards, rights records for each asset, camera moves and transitions, rendered to MP4 on your own computer with FFmpeg.',
+        fa: 'استوری‌برد، ثبت حقوق هر فایل، حرکت دوربین و گذارها، با خروجی MP4 که FFmpeg روی رایانه‌ی خودتان می‌سازد.',
+      },
+    },
+    {
+      status: 'in-development',
+      title: { en: 'Image generation', fa: 'ساخت تصویر' },
+      description: {
+        en: 'An adapter exists for ComfyUI, which you must install and configure separately. We have not tested it with a real model.',
+        fa: 'رابطی برای ComfyUI وجود دارد که باید جداگانه نصب و تنظیم شود. آن را با مدل واقعی نیازموده‌ایم.',
+      },
+    },
+    {
+      status: 'in-development',
+      title: { en: 'YouTube publishing', fa: 'انتشار در YouTube' },
+      description: {
+        en: 'Upload code exists and asks for explicit approval. It has not been confirmed with a live YouTube account.',
+        fa: 'کد بارگذاری وجود دارد و تأیید صریح می‌خواهد، اما با حساب واقعی YouTube تأیید نشده است.',
+      },
+    },
+    {
+      status: 'planned',
+      title: { en: 'Hosted service', fa: 'سرویس آنلاین' },
+      description: {
+        en: 'There is no online version and no date for one.',
+        fa: 'نسخه‌ی آنلاین وجود ندارد و تاریخی هم برای آن تعیین نشده است.',
       },
     },
   ],

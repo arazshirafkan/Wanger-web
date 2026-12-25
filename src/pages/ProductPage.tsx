@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
+import { FeatureStatusLabel } from '@/components/product/FeatureStatusLabel';
 import { ProductFacts } from '@/components/product/ProductFacts';
 import { ProductGallery } from '@/components/product/ProductGallery';
 import { ProductResources } from '@/components/product/ProductResources';
@@ -75,7 +76,10 @@ function ProductDetails({ product }: { readonly product: Product }) {
                 <dl className="mt-6 grid gap-x-10 sm:grid-cols-2">
                   {product.features.map((feature) => (
                     <div key={feature.title.en} className="border-t border-line py-5">
-                      <dt className="font-semibold">{localized(feature.title)}</dt>
+                      <dt>
+                        <span className="block font-semibold">{localized(feature.title)}</span>
+                        <FeatureStatusLabel status={feature.status} />
+                      </dt>
                       <dd className="mt-1.5 text-ink-muted">{localized(feature.description)}</dd>
                     </div>
                   ))}

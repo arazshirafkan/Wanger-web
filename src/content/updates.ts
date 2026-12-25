@@ -45,7 +45,7 @@ const entries: readonly Update[] = [
         paragraphs: {
           en: [
             'Until now, each Wanger product described itself in its own way and in its own place. This website puts them side by side, in English and Persian.',
-            'The status of each product comes from its own repository. When a project says it is not ready for real data, this site says the same.',
+            'The status of each product is checked against its own repository. When a project says it is not ready for real data, this site says the same.',
           ],
           fa: [
             'تا امروز هر محصول Wanger خودش را به شیوه‌ی خود و در جای خود معرفی می‌کرد. این وب‌سایت همه را به فارسی و انگلیسی کنار هم می‌آورد.',
@@ -167,24 +167,24 @@ const entries: readonly Update[] = [
     date: '2026-12-23',
     productId: 'medtrack',
     title: {
-      en: 'MedTrack adds caregiver sharing and tighter data isolation',
-      fa: 'اشتراک با مراقب و جداسازی دقیق‌تر داده در MedTrack',
+      en: 'MedTrack prepares caregiver sharing and tighter data isolation',
+      fa: 'آماده‌سازی اشتراک با مراقب و جداسازی دقیق‌تر داده در MedTrack',
     },
     summary: {
-      en: 'Sharing is read-only, limited and temporary. The beta is still not for real health data.',
-      fa: 'اشتراک فقط‌خواندنی، محدود و موقت است. نسخه‌ی آزمایشی هنوز برای اطلاعات واقعی سلامت مناسب نیست.',
+      en: 'The code for read-only, temporary sharing is written. MedTrack is still not for real health data.',
+      fa: 'کد اشتراک فقط‌خواندنی و موقت نوشته شده است. MedTrack هنوز برای اطلاعات واقعی سلامت مناسب نیست.',
     },
     sections: [
       {
         heading: null,
         paragraphs: {
           en: [
-            'A MedTrack user can now invite a caregiver to see chosen records. The invitation must be accepted, always has an expiry date of no more than 365 days, and can be revoked.',
-            'The rules are enforced in the database itself, not only in the interface, and were tested against the hosted project with synthetic data.',
+            'MedTrack now has code for inviting a caregiver to see chosen records. The invitation must be accepted, always has an expiry date of no more than 365 days, and can be revoked.',
+            'The rules are enforced in the database itself, not only in the interface, and pass automated tests with synthetic data. The feature is not confirmed for real use.',
           ],
           fa: [
-            'کاربر MedTrack اکنون می‌تواند مراقبی را برای دیدن بخش‌های انتخاب‌شده دعوت کند. دعوت باید پذیرفته شود، همیشه تاریخ انقضای حداکثر ۳۶۵ روزه دارد و قابل لغو است.',
-            'این قواعد در خود پایگاه داده اعمال می‌شوند، نه فقط در رابط کاربری، و روی پروژه‌ی میزبانی‌شده با داده‌ی ساختگی آزموده شده‌اند.',
+            'کد دعوت از یک مراقب برای دیدن بخش‌های انتخاب‌شده اکنون در MedTrack نوشته شده است. دعوت باید پذیرفته شود، همیشه تاریخ انقضای حداکثر ۳۶۵ روزه دارد و قابل لغو است.',
+            'این قواعد در خود پایگاه داده اعمال می‌شوند، نه فقط در رابط کاربری، و آزمون‌های خودکار آن‌ها با داده‌ی ساختگی موفق است. این قابلیت هنوز برای استفاده‌ی واقعی تأیید نشده.',
           ],
         },
       },

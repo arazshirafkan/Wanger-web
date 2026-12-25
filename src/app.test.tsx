@@ -23,6 +23,52 @@ describe('pages', () => {
   );
 });
 
+/** All text a visitor can see or hear, without parts that are marked as another language. */
+function readableText(container: HTMLElement, language: string): string[] {
+  const own = (element: Element | null) =>
+    element?.closest('[lang]')?.getAttribute('lang') !== (language === 'fa' ? 'en' : 'fa');
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+  const texts: string[] = [];
+  while (walker.nextNode()) {
+    if (own(walker.currentNode.parentElement)) texts.push(walker.currentNode.textContent ?? '');
+  }
+  for (const element of container.querySelectorAll('[aria-label],[alt],[placeholder],[title]')) {
+    if (!own(element)) continue;
+    for (const name of ['aria-label', 'alt', 'placeholder', 'title']) {
+      texts.push(element.getAttribute(name) ?? '');
+    }
+  }
+  return texts;
+}
+
+// Names and version numbers that are written in Latin letters in Persian text too.
+const LATIN_NAMES =
+  /Wanger (Architect|Academy|MedTrack|Couples|Hub|Platform|ID)|Academy Engine|eSpeak NG|OAuth 2\.0|OpenID Connect|Issue|MP4|0\.1\.0-beta\.1/g;
+
+describe('rendered language', () => {
+  it.each(allPagePaths)(
+    '%s has no Persian in English and no English phrases in Persian',
+    async (path) => {
+      const english = renderApp(path);
+      await screen.findByRole('heading', { level: 1 });
+      for (const text of readableText(english.container, 'en')) {
+        expect(text).not.toMatch(/[\u0600-\u06ff]/);
+      }
+      english.unmount();
+
+      const persian = renderApp(path === '/' ? '/fa' : `/fa${path}`);
+      await screen.findByRole('heading', { level: 1 });
+      for (const text of readableText(persian.container, 'fa')) {
+        const rest = text.replace(LATIN_NAMES, '');
+        expect(rest, text).not.toMatch(/[a-z]+ [a-z]+/i);
+        expect(rest, text).not.toMatch(/[0-9]/);
+        // Latin punctuation next to Persian letters.
+        expect(rest, text).not.toMatch(/[\u0600-\u06ff][,;?]/);
+      }
+    },
+  );
+});
+
 describe('language switching', () => {
   it('opens the same page in Persian, right to left, and remembers it', async () => {
     const { user, router } = renderApp('/products/medtrack');
@@ -80,7 +126,7 @@ describe('product directory', () => {
     await heading('Products');
     expect(screen.getByText(`${products.length} products`)).toBeInTheDocument();
 
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Status' }), 'Beta');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Status' }), 'Planned');
     expect(screen.getByText('1 product')).toBeInTheDocument();
 
     await user.type(screen.getByRole('searchbox', { name: 'Search products' }), 'zzz');
@@ -111,9 +157,9 @@ describe('product pages', () => {
   });
 
   it('shows the limits of a product before its access link', async () => {
-    renderApp('/products/medtrack');
-    const warning = await screen.findByText(/Do not enter real health information yet/);
-    const access = screen.getByRole('link', { name: /Open the beta/ });
+    renderApp('/products/architect');
+    const warning = await screen.findByText(/Do not upload real or confidential/);
+    const access = screen.getByRole('link', { name: /View the public preview/ });
     expect(warning.compareDocumentPosition(access)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 

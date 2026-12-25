@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { getProductUrl, PRODUCT_DESTINATIONS } from '@/config/destinations';
 import { toSafeExternalUrl } from '@/lib/url';
 import { legalDocuments } from './legal';
-import { getReleaseStage, products, RELEASE_STAGE_COUNT } from './products';
+import { FEATURE_STATUSES, getReleaseStage, products, RELEASE_STAGE_COUNT } from './products';
 import { UPDATE_TYPES, updates } from './updates';
 
 const PERSIAN = /[\u0600-\u06ff]/;
@@ -52,6 +52,28 @@ describe('product registry', () => {
   it.each(products)('$name states its limits and when it was checked', (product) => {
     expect(product.limitations.en.length).toBeGreaterThan(0);
     expect(product.lastVerified).toMatch(ISO_DATE);
+  });
+
+  it.each(products)('$name gives every feature a status it can support', (product) => {
+    const statuses = product.features.map(({ status }) => status);
+    for (const status of statuses) expect(FEATURE_STATUSES).toContain(status);
+    // "Available" needs a place where a visitor can get the feature: an app or an install guide.
+    if (statuses.includes('available')) {
+      expect(getProductUrl(product.id) ?? product.documentation?.url).toBeTruthy();
+    }
+    // A product that is not released must show what is still missing.
+    if (product.features.length > 0 && getReleaseStage(product.status) < 4) {
+      expect(statuses.some((status) => status === 'in-development' || status === 'planned')).toBe(
+        true,
+      );
+    }
+  });
+
+  it('always warns against real health data in MedTrack', () => {
+    const medtrack = products.find(({ id }) => id === 'medtrack');
+    expect(medtrack?.limitations.en[0]).toMatch(/^Do not enter real health information/);
+    expect(medtrack?.limitations.fa[0]).toMatch(/^اطلاعات واقعی سلامت را وارد نکنید/);
+    expect(medtrack?.limitations.en.join()).toContain('not a medical device');
   });
 
   it('does not list features or an address for a planned product', () => {

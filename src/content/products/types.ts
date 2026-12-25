@@ -19,7 +19,18 @@ export const PRODUCT_CATEGORIES = [
 ] as const;
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 
+/**
+ * How far one feature has come. The evidence is in docs/architecture/product-registry.md.
+ * - available: anyone can use it today, and it was seen to work
+ * - built: written and covered by passing tests, but not open to the public
+ * - in-development: partly written, or not yet proven under real conditions
+ * - planned: nothing usable exists
+ */
+export const FEATURE_STATUSES = ['available', 'built', 'in-development', 'planned'] as const;
+export type FeatureStatus = (typeof FEATURE_STATUSES)[number];
+
 export interface ProductFeature {
+  readonly status: FeatureStatus;
   readonly title: Localized;
   readonly description: Localized;
 }
@@ -59,7 +70,7 @@ export interface Product {
   readonly summary: Localized;
   readonly overview: Localized;
   readonly purpose: Localized;
-  /** Only capabilities found in the product's own repository. */
+  /** What the product does or is meant to do, each with its own status. */
   readonly features: readonly ProductFeature[];
   readonly architecture: Localized<readonly string[]>;
   readonly stack: ProductStack | null;

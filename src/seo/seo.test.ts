@@ -59,6 +59,15 @@ describe('document head', () => {
     expect(html).toContain('https://www.example.com/images/social-fa.png');
   });
 
+  it('does not call a planned product software', () => {
+    expect(renderHead(getHead('/products/platform', 'en', t.en, production))).toContain(
+      '"WebPage"',
+    );
+    expect(renderHead(getHead('/products/architect', 'en', t.en, production))).toContain(
+      '"SoftwareApplication"',
+    );
+  });
+
   it('never indexes a missing page', () => {
     const html = renderHead(getHead('/nope', 'en', t.en, production));
     expect(html).toContain('noindex');

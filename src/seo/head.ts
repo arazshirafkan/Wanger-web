@@ -24,7 +24,8 @@ const link = (attributes: Record<string, string>): HeadTag => ({ tag: 'link', at
 
 function getStructuredData(page: PageMeta, language: Language, url: string | null): object | null {
   const context = { '@context': 'https://schema.org', inLanguage: language };
-  if (page.product) {
+  // A planned product is not software yet, so it is described as an ordinary page.
+  if (page.product && page.product.status !== 'planned') {
     const productUrl = getProductUrl(page.product.id);
     return {
       ...context,

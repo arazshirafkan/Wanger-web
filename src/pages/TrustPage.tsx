@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Alert } from '@/components/ui/Alert';
 import { ArrowLink } from '@/components/ui/ArrowLink';
+import { EmailLink } from '@/components/ui/EmailLink';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { PrincipleList } from '@/components/ui/PrincipleList';
@@ -21,9 +22,7 @@ function ReportChannel({ email }: { readonly email: string | null }) {
   if (email) {
     return (
       <p className="mt-6 text-lg">
-        <a href={`mailto:${email}`} className={textLinkStyles}>
-          {t('trust.reportEmail', { email })}
-        </a>
+        {t('trust.reportEmail')} <EmailLink email={email} />
       </p>
     );
   }
@@ -61,6 +60,7 @@ export function Component() {
         </div>
       </Section>
       <Section title={t('trust.architectureTitle')}>
+        <p className="mb-6 text-ink-muted">{t('trust.architectureNote')}</p>
         <ul className="border-b border-line">
           {ARCHITECTURE.map((key) => (
             <li key={key} className="border-t border-line py-4">

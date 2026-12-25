@@ -5,7 +5,6 @@ import { PRODUCT_STATUSES } from '@/content/products';
 import { renderIn } from '@/test/render';
 import { ContactForm } from './ContactForm';
 import { StatusBadge } from './product/StatusBadge';
-import { Alert } from './ui/Alert';
 import { Button } from './ui/Button';
 import { ExternalLink } from './ui/ExternalLink';
 import { Field } from './ui/Field';
@@ -45,19 +44,6 @@ describe('Button', () => {
   it('does not submit forms unless asked to', async () => {
     await renderIn('en', <Button>Go</Button>);
     expect(screen.getByRole('button', { name: 'Go' })).toHaveAttribute('type', 'button');
-  });
-});
-
-describe('Alert', () => {
-  it('is announced only when it reacts to an action', async () => {
-    const { rerender } = await renderIn('en', <Alert title="Note">Text</Alert>);
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
-    rerender(
-      <Alert title="Note" live>
-        Text
-      </Alert>,
-    );
-    expect(screen.getByRole('status')).toHaveTextContent('Note');
   });
 });
 
@@ -133,7 +119,39 @@ describe('ContactForm', () => {
     await user.click(screen.getByRole('button', { name: 'ادامه در برنامه‌ی ایمیل' }));
     const url = new URL(openUrl.mock.calls[0]?.[0] ?? '');
     expect(url.pathname).toBe('a@example.com');
-    expect(url.searchParams.get('body')).toBe('سلام، یک پرسش دارم.\n\nاز طرف: سارا');
-    expect(screen.getByRole('status')).toHaveTextContent('ارسال نمی‌شود');
+    expect(url.searchParams.get('body')).toBe('سلام، یک پرسش دارم.\r\n\r\nاز طرف: سارا');
+    expect(screen.getByText(/هنوز ارسال نشده/).closest('[role="status"]')).not.toBeNull();
+  });
+
+  it('offers the message for copying when no email app opens', async () => {
+    const { user } = await renderIn('en', <ContactForm email="a@example.com" openUrl={vi.fn()} />);
+    expect(screen.getByRole('link', { name: 'a@example.com' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Copy the message' })).not.toBeInTheDocument();
+    await user.type(screen.getByRole('textbox', { name: 'Your name' }), 'Sara');
+    await user.type(screen.getByRole('textbox', { name: 'Message' }), 'A question for you.');
+    await user.click(screen.getByRole('button', { name: 'Continue in your email app' }));
+    await user.click(screen.getByRole('button', { name: 'Copy the message' }));
+    expect(await screen.findByText('Message copied.')).toBeInTheDocument();
+    expect(await navigator.clipboard.readText()).toBe(
+      'Wanger: General question\n\nA question for you.\n\nFrom: Sara',
+    );
+
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('denied'));
+    await user.click(screen.getByRole('button', { name: 'Copy the message' }));
+    expect(await screen.findByText(/Copying did not work/)).toBeInTheDocument();
+  });
+
+  it('refuses text that is too long', async () => {
+    const openUrl = vi.fn();
+    const { user } = await renderIn('en', <ContactForm email="a@example.com" openUrl={openUrl} />);
+    fireEvent.change(screen.getByRole('textbox', { name: 'Your name' }), {
+      target: { value: 'n'.repeat(81) },
+    });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), {
+      target: { value: 'm'.repeat(1001) },
+    });
+    await user.click(screen.getByRole('button', { name: 'Continue in your email app' }));
+    expect(screen.getByText('Use a name of 80 characters or fewer.')).toBeInTheDocument();
+    expect(openUrl).not.toHaveBeenCalled();
   });
 });

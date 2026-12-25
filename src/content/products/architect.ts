@@ -24,13 +24,15 @@ export const architect: Product = {
   },
   features: [
     {
+      status: 'built',
       title: { en: 'Architectural calculators', fa: 'محاسبات معماری' },
       description: {
         en: 'Deterministic calculations with unit handling. Results list their formulas, steps, warnings and assumptions.',
-        fa: 'محاسبات قطعی با مدیریت واحدها. هر نتیجه همراه با فرمول، مراحل، هشدارها و فرض‌ها نمایش داده می‌شود.',
+        fa: 'محاسبات قطعی با پشتیبانی از واحدها. هر نتیجه فرمول، مراحل، هشدارها و فرض‌های خود را نشان می‌دهد.',
       },
     },
     {
+      status: 'built',
       title: { en: 'Project management', fa: 'مدیریت پروژه' },
       description: {
         en: 'Projects and subprojects with scheduled tasks, notes, progress reports and an activity timeline.',
@@ -38,17 +40,27 @@ export const architect: Product = {
       },
     },
     {
+      status: 'in-development',
       title: { en: 'Document center', fa: 'مرکز اسناد' },
       description: {
-        en: 'Private PDF and image previews, text extraction, local OCR, full-text search and version history.',
-        fa: 'پیش‌نمایش خصوصی PDF و تصویر، استخراج متن، OCR محلی، جست‌وجوی متنی و تاریخچه‌ی نسخه‌ها.',
+        en: 'Previews, text extraction, OCR, search and version history are written. Durable file storage is not set up yet.',
+        fa: 'پیش‌نمایش، استخراج متن، OCR، جست‌وجو و تاریخچه‌ی نسخه‌ها نوشته شده است، اما فضای ذخیره‌سازی پایدار هنوز راه‌اندازی نشده.',
       },
     },
     {
+      status: 'in-development',
+      title: { en: 'One account for browser and Telegram', fa: 'یک حساب برای مرورگر و تلگرام' },
+      description: {
+        en: 'Google sign-in with Telegram as a linked channel. So far it has been tested only against simulated providers.',
+        fa: 'ورود با Google و تلگرام به‌عنوان کانال متصل به همان حساب. تا امروز فقط با سرویس‌های شبیه‌سازی‌شده آزموده شده است.',
+      },
+    },
+    {
+      status: 'in-development',
       title: { en: 'Optional AI assistance', fa: 'دستیار هوش مصنوعی اختیاری' },
       description: {
-        en: 'Off by default. Every request that leaves the platform needs explicit consent, and saving a conversation needs separate consent.',
-        fa: 'به‌طور پیش‌فرض خاموش است. هر درخواستی که از سامانه خارج شود به رضایت صریح نیاز دارد و ذخیره‌ی گفت‌وگو نیز رضایت جداگانه می‌خواهد.',
+        en: 'Switched off, and not yet tried with a real AI provider. It is designed to ask for consent before each request leaves the platform.',
+        fa: 'خاموش است و هنوز با ارائه‌دهنده‌ی واقعی هوش مصنوعی آزموده نشده. طوری طراحی شده که پیش از ارسال هر درخواست به بیرون، رضایت بگیرد.',
       },
     },
   ],

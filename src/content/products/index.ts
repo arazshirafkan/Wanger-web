@@ -7,7 +7,7 @@ import { platform } from './platform';
 import type { Product, ProductStatus } from './types';
 
 export type * from './types';
-export { PRODUCT_CATEGORIES, PRODUCT_STATUSES } from './types';
+export { FEATURE_STATUSES, PRODUCT_CATEGORIES, PRODUCT_STATUSES } from './types';
 
 /** Every product, in display order. */
 export const products: readonly Product[] = [architect, medtrack, academy, couples, hub, platform];
