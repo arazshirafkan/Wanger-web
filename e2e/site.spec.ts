@@ -87,29 +87,55 @@ test('the menu closes after following a link', async ({ page }) => {
 
 test('from the directory to a product with a public address', async ({ page }) => {
   await page.goto('/products');
-  await page.getByRole('main').getByRole('link', { name: 'Wanger MedTrack' }).click();
-  await expect(page).toHaveURL('/products/medtrack');
-  const access = page.getByRole('link', { name: /Open the beta/ });
-  await expect(access).toHaveAttribute('href', 'https://arazshirafkan.github.io/wanger-medtrack/');
+  await page.getByRole('main').getByRole('link', { name: 'Wanger Architect' }).click();
+  await expect(page).toHaveURL('/products/architect');
+  const access = page.getByRole('link', { name: /View the public preview/ });
+  await expect(access).toHaveAttribute(
+    'href',
+    'https://wanger-architect-public-preview.onrender.com/',
+  );
   await expect(access).toHaveAttribute('rel', 'noopener noreferrer');
 
-  const warning = await page.getByText('Do not enter real health information yet').boundingBox();
+  const warning = await page
+    .getByText('Do not upload real or confidential project files')
+    .boundingBox();
   const link = await access.boundingBox();
   if (isMobile(page)) expect(warning?.y).toBeLessThan(link?.y ?? 0);
 });
 
-test('a product without a public address has no launch button', async ({ page }) => {
-  await page.goto('/products/hub');
-  const facts = page.getByRole('region', { name: 'Facts' });
-  await expect(facts.getByText('Not open to the public yet')).toBeVisible();
-  await expect(facts.getByRole('link')).toHaveCount(0);
+for (const slug of ['medtrack', 'academy', 'couples', 'hub', 'platform']) {
+  test(`${slug} has no public address, so it has no launch button`, async ({ page }) => {
+    await page.goto(`/products/${slug}`);
+    const facts = page.getByRole('region', { name: 'Facts' });
+    await expect(facts.getByText('Not open to the public yet')).toBeVisible();
+    await expect(facts.getByRole('link')).toHaveCount(0);
+  });
+}
+
+test('the health warning is visible without scrolling on a large screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/products/medtrack');
+  await expect(page.getByText('Do not enter real health information')).toBeInViewport();
+  await page.goto('/fa/products/medtrack');
+  await expect(page.getByText('اطلاعات واقعی سلامت را وارد نکنید')).toBeInViewport();
 });
 
 test('the screenshot dialog closes with Escape and returns focus', async ({ page }) => {
   await page.goto('/products/architect');
   const trigger = page.getByRole('button', { name: /Enlarge image/ });
   await trigger.click();
-  await expect(page.getByRole('dialog', { name: 'Wanger Architect' })).toBeVisible();
+  const dialog = page.getByRole('dialog', { name: 'Wanger Architect' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Close' })).toBeFocused();
+  // The page behind an open dialog cannot be reached with the keyboard.
+  for (let step = 0; step < 3; step += 1) {
+    await page.keyboard.press('Tab');
+    const outside = await page.evaluate(() => {
+      const element = document.activeElement;
+      return element !== document.body && !element?.closest('dialog');
+    });
+    expect(outside).toBe(false);
+  }
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(trigger).toBeFocused();

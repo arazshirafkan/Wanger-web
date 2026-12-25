@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
   schedule:
     # Weekly, so a newly published vulnerability is found without a code change.
     - cron: '23 4 * * 1'
@@ -35,9 +36,18 @@ jobs:
       - run: npm run build
 
   e2e:
-    name: End-to-end and accessibility
+    name: End-to-end (${{ matrix.name }})
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      # One failing browser must not hide the result of the others.
+      fail-fast: false
+      matrix:
+        include:
+          - { name: chromium, browser: chromium, projects: http chromium-desktop chromium-mobile }
+          - { name: firefox, browser: firefox, projects: firefox-desktop }
+          - { name: webkit desktop, browser: webkit, projects: webkit-desktop }
+          - { name: webkit mobile, browser: webkit, projects: webkit-mobile }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,13 +57,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- --project ${{ matrix.projects }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report ${{ matrix.name }}
           path: playwright-report
           retention-days: 7
 
@@ -72,3 +82,21 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run audit
       - run: npm audit signatures
+
+  links:
+    name: External links
+    # Depends on other people's servers, so it runs weekly and on request instead of blocking a change.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:links

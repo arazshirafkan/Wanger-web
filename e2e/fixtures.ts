@@ -1,4 +1,6 @@
+import { readdirSync } from 'node:fs';
 import { test as base, expect } from '@playwright/test';
+import { FIXTURE_PORT } from './ports';
 
 /** Fails a test on any console error, uncaught exception or blocked resource. */
 export const test = base.extend<{ allowedErrors: RegExp[]; cleanConsole: undefined }>({
@@ -21,24 +23,12 @@ export const test = base.extend<{ allowedErrors: RegExp[]; cleanConsole: undefin
 
 export { expect };
 
-const paths = [
-  '/',
-  '/products',
-  '/products/architect',
-  '/products/medtrack',
-  '/products/academy',
-  '/products/couples',
-  '/products/hub',
-  '/products/platform',
-  '/platform',
-  '/about',
-  '/trust',
-  '/updates',
-  '/updates/why-separate-stacks',
-  '/contact',
-  '/legal/privacy',
-  '/legal/terms',
-  '/legal/cookies',
-];
+export const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
-export const pageUrls = paths.flatMap((path) => [path, path === '/' ? '/fa' : `/fa${path}`]);
+/** Every page in the build, so a new page is tested without being added to a list. */
+export const pageUrls = readdirSync('dist', { recursive: true, encoding: 'utf8' })
+  .filter((file) => file.endsWith('.html') && !file.endsWith('404.html'))
+  .map((file) => `/${file.replaceAll('\\', '/').replace(/(^index)?\.html$/, '')}`)
+  .toSorted();
+
+export const FIXTURE_URL = `http://127.0.0.1:${FIXTURE_PORT}`;
