@@ -29,7 +29,10 @@ const handleIsClosed = (page: Page) =>
 test.beforeEach(async ({ context }) => {
   // Two pages of another site, without any policy.
   await context.route(`${OTHER_SITE}**`, (route) =>
-    route.fulfill({ contentType: 'text/html', body: '<h1>Other site</h1>' }),
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<!DOCTYPE html><title>Other</title><h1>Other site</h1>',
+    }),
   );
 });
 
