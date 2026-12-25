@@ -103,11 +103,17 @@ test('from the directory to a product with a public address', async ({ page }) =
   if (isMobile(page)) expect(warning?.y).toBeLessThan(link?.y ?? 0);
 });
 
-for (const slug of ['medtrack', 'academy', 'couples', 'hub', 'platform']) {
+for (const [slug, access] of [
+  ['medtrack', 'Not open to the public yet'],
+  ['academy', 'No online version. You can install it on your own computer.'],
+  ['couples', 'Not open to the public yet'],
+  ['hub', 'Not open to the public yet'],
+  ['platform', 'Not open to the public yet'],
+] as const) {
   test(`${slug} has no public address, so it has no launch button`, async ({ page }) => {
     await page.goto(`/products/${slug}`);
     const facts = page.getByRole('region', { name: 'Facts' });
-    await expect(facts.getByText('Not open to the public yet')).toBeVisible();
+    await expect(facts.getByText(access)).toBeVisible();
     await expect(facts.getByRole('link')).toHaveCount(0);
   });
 }

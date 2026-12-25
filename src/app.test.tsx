@@ -152,7 +152,9 @@ describe('product pages', () => {
     if (url) expect(within(facts).getByRole('link')).toHaveAttribute('href', url);
     else {
       expect(within(facts).queryByRole('link')).not.toBeInTheDocument();
-      expect(within(facts).getByText('Not open to the public yet')).toBeInTheDocument();
+      const installable = product.features.some(({ status }) => status === 'available');
+      const access = installable ? /You can install it/ : 'Not open to the public yet';
+      expect(within(facts).getByText(access)).toBeInTheDocument();
     }
   });
 

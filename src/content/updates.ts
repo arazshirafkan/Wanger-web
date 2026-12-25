@@ -97,11 +97,11 @@ const entries: readonly Update[] = [
         heading: { en: 'What we do instead', fa: 'کاری که به‌جای آن می‌کنیم' },
         paragraphs: {
           en: [
-            'Each product owns its data. MedTrack and Couples run on separate Supabase projects, Architect has its own PostgreSQL database, and the Academy Engine keeps everything in a local file.',
+            'Each product owns its data. MedTrack and Couples are built for separate Supabase projects, Architect has its own PostgreSQL database, and the Academy Engine keeps everything in a local file.',
             'When products need something in common, such as plans or usage limits, they will ask the Hub through an API that identifies the caller and limits what it can do.',
           ],
           fa: [
-            'هر محصول مالک داده‌ی خودش است. MedTrack و Couples روی پروژه‌های جداگانه‌ی Supabase کار می‌کنند، Architect پایگاه داده‌ی PostgreSQL خودش را دارد و Academy Engine همه‌چیز را در یک پرونده‌ی محلی نگه می‌دارد.',
+            'هر محصول مالک داده‌ی خودش است. MedTrack و Couples برای پروژه‌های جداگانه‌ی Supabase ساخته شده‌اند، Architect پایگاه داده‌ی PostgreSQL خودش را دارد و Academy Engine همه‌چیز را در یک پرونده‌ی محلی نگه می‌دارد.',
             'هر جا محصولات به چیز مشترکی مانند پلن یا سقف مصرف نیاز داشته باشند، آن را از Hub می‌پرسند؛ از راه API‌ای که درخواست‌کننده را می‌شناسد و دسترسی‌اش را محدود می‌کند.',
           ],
         },

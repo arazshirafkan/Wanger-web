@@ -22,6 +22,8 @@ export function ProductFacts({ product }: { readonly product: Product }) {
   const language = useLanguage();
   const localized = useLocalized();
   const url = getProductUrl(product.id);
+  // No public address, but features anyone can use: the product runs on the visitor's own computer.
+  const installable = product.features.some(({ status }) => status === 'available');
   const separator = language === 'fa' ? '، ' : ', ';
   return (
     <section
@@ -47,7 +49,7 @@ export function ProductFacts({ product }: { readonly product: Product }) {
               {localized(product.accessLabel)}
             </ExternalLink>
           ) : (
-            t('product.noAccess')
+            t(installable ? 'product.selfInstall' : 'product.noAccess')
           )}
         </Fact>
       </dl>
