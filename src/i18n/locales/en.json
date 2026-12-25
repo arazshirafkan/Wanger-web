@@ -1,0 +1,428 @@
+{
+  "brand": {
+    "message": "One Ecosystem. Multiple Products. One Vision.",
+    "messageLines": {
+      "ecosystem": "One Ecosystem.",
+      "products": "Multiple Products.",
+      "vision": "One Vision."
+    }
+  },
+  "nav": {
+    "main": "Main",
+    "home": "Wanger home",
+    "products": "Products",
+    "platform": "Platform",
+    "about": "About",
+    "trust": "Trust & Security",
+    "updates": "Updates",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "skipToContent": "Skip to main content",
+    "breadcrumb": "Breadcrumb"
+  },
+  "footer": {
+    "about": "Independent technology products, built to a shared standard.",
+    "products": "Products",
+    "company": "Wanger",
+    "legal": "Legal",
+    "preview": "This is a preview of the Wanger website. Its content and addresses can change.",
+    "copyright": "© {{year}} Wanger"
+  },
+  "common": {
+    "opensInNewTab": "opens in a new tab",
+    "loading": "Loading",
+    "close": "Close",
+    "enlarge": "Enlarge image",
+    "lastVerified": "Checked against the project on {{date}}",
+    "published": "Published",
+    "important": "Before you start",
+    "implemented": "Available today",
+    "inProgress": "In progress",
+    "planned": "Planned"
+  },
+  "status": {
+    "label": "Status",
+    "stage": "Release stage {{stage}} of {{total}}",
+    "planned": "Planned",
+    "in-development": "In development",
+    "beta": "Beta",
+    "live": "Live",
+    "maintenance": "Maintenance"
+  },
+  "category": {
+    "label": "Category",
+    "design-construction": "Architecture & design",
+    "education-media": "Education & media",
+    "health": "Personal health",
+    "relationships": "Relationships",
+    "infrastructure": "Infrastructure"
+  },
+  "languageName": {
+    "en": "English",
+    "fa": "Persian"
+  },
+  "home": {
+    "metaTitle": "Wanger | One Ecosystem. Multiple Products. One Vision.",
+    "metaDescription": "Wanger is a technology ecosystem of independent products for architecture, education, health and everyday life, built to one engineering standard.",
+    "lead": "Wanger builds separate products for architecture, education, health and everyday life. Each one stands on its own. All of them follow the same engineering standard.",
+    "ctaProducts": "Explore the products",
+    "ctaPlatform": "How the ecosystem works",
+    "elevationTitle": "Where every product stands today",
+    "elevationHint": "Height shows the release stage.",
+    "introTitle": "An ecosystem, not a bundle",
+    "introLead": "A bundle ties products together so you need all of them. Wanger does the opposite.",
+    "introBody": "Every product solves one clear problem for one group of people, and has its own code, data and release schedule. What they share is less visible: how security decisions are made, how both languages are treated, and how honestly the status of a product is described.",
+    "positioning": {
+      "independent": {
+        "title": "Independent products",
+        "body": "You can use one Wanger product and never touch another."
+      },
+      "unified": {
+        "title": "One standard",
+        "body": "Design, language support and security follow the same rules everywhere."
+      },
+      "global": {
+        "title": "Built for more than one language",
+        "body": "Persian and English come first, with right-to-left layout designed from the start."
+      }
+    },
+    "productsTitle": "Products in progress",
+    "productsLead": "These have the most to see today. The rest of the ecosystem is one step behind.",
+    "productsAll": "See all products",
+    "architectureTitle": "Separate foundations, shared rules",
+    "architectureLead": "If one product has a problem, the others keep working. That is why each keeps its own code and its own data.",
+    "architectureLink": "Read about the platform",
+    "engineeringTitle": "How we engineer",
+    "engineering": {
+      "evidence": {
+        "title": "Evidence before claims",
+        "body": "A feature counts as done when a test or a real check shows it works. This website follows the same rule."
+      },
+      "simple": {
+        "title": "Simple systems first",
+        "body": "We start with one well-organized service and split it only when there is a concrete reason."
+      },
+      "open": {
+        "title": "Open tools",
+        "body": "Products are built on open-source technology, so they are not tied to a single supplier."
+      },
+      "bilingual": {
+        "title": "Two languages from the first line",
+        "body": "Text, dates, numbers and layout are planned for Persian and English together."
+      }
+    },
+    "trustTitle": "Trust starts with saying what is not finished",
+    "trustBody": "Every product page lists its current limits. If something is not ready for your real data, the page says so before it offers a link.",
+    "trustPoints": {
+      "consent": "External AI processing is off until you agree to it.",
+      "isolation": "No product can read another product’s database.",
+      "tracking": "This website has no analytics, no advertising and no cookies."
+    },
+    "trustLink": "Privacy and security principles",
+    "visionTitle": "Where this is going",
+    "visionLead": "We publish an order of work, not dates.",
+    "vision": {
+      "now": {
+        "stage": "Now",
+        "title": "Finish what exists",
+        "body": "Complete the open security, backup and acceptance checks for products that already run."
+      },
+      "next": {
+        "stage": "Next",
+        "title": "Connect through the Hub",
+        "body": "Let the first products use shared plans and health checks through the Hub’s API."
+      },
+      "later": {
+        "stage": "Later",
+        "title": "One identity, by choice",
+        "body": "Offer a Wanger ID for people who use several products, and open APIs for developers."
+      }
+    },
+    "updatesTitle": "Latest updates",
+    "updatesAll": "All updates"
+  },
+  "architectureDiagram": {
+    "caption": "Layers of the Wanger ecosystem and who owns them",
+    "eachProduct": "Separate for each product",
+    "interface": "Interface",
+    "signIn": "Sign-in",
+    "server": "Server",
+    "database": "Database",
+    "standards": "Design, language and security standards",
+    "standardsState": "Shared today",
+    "hub": "Wanger Hub: plans, entitlements, health",
+    "hubState": "In development",
+    "identity": "Wanger ID and public APIs",
+    "identityState": "Planned"
+  },
+  "products": {
+    "metaTitle": "Products | Wanger",
+    "metaDescription": "The full directory of Wanger products with their purpose, category and verified release status.",
+    "title": "Products",
+    "lead": "Every Wanger product, with a status taken from the project itself.",
+    "search": "Search products",
+    "searchPlaceholder": "Name or topic",
+    "filterCategory": "Category",
+    "filterStatus": "Status",
+    "all": "All",
+    "count_one": "{{formatted}} product",
+    "count_other": "{{formatted}} products",
+    "emptyTitle": "No product matches these filters",
+    "emptyBody": "Try another word, or clear the filters to see everything.",
+    "clear": "Clear filters",
+    "statusGuideTitle": "What each status means",
+    "statusGuide": {
+      "planned": "The idea is defined. There is nothing to use yet.",
+      "in-development": "Working software exists, but it is not open to the public.",
+      "beta": "Open for evaluation, with known gaps. Not for important data.",
+      "live": "Released and supported for everyday use.",
+      "maintenance": "Released, and temporarily limited while work is done."
+    }
+  },
+  "product": {
+    "overview": "Overview",
+    "purpose": "Why it exists",
+    "features": "What it does",
+    "featuresNote": "These capabilities exist in the project’s source code today.",
+    "noFeatures": "There are no capabilities to list yet. This page will be updated when work begins.",
+    "architecture": "How it is built",
+    "facts": "Facts",
+    "interfaceLanguages": "Interface languages",
+    "noInterface": "No public interface",
+    "access": "Access",
+    "noAccess": "Not open to the public yet",
+    "resources": "Documentation and support",
+    "source": "Source code",
+    "privacy": "Product privacy policy",
+    "noResources": "No public documentation yet. For general questions, see the contact page.",
+    "generalContact": "Contact Wanger",
+    "other": "Other products",
+    "metaTitle": "{{name}}: {{category}}"
+  },
+  "platform": {
+    "metaTitle": "Platform and architecture | Wanger",
+    "metaDescription": "How Wanger products stay independent, what they share today, and what is planned for Wanger ID and public APIs.",
+    "title": "Independent by design",
+    "lead": "Wanger products share rules, not databases. This page explains what exists today and what is still a plan.",
+    "stateTitle": "What exists and what does not",
+    "stateCaption": "Shared services and their current state",
+    "stateService": "Service",
+    "stateNow": "State",
+    "stateDetail": "Detail",
+    "services": {
+      "products": {
+        "name": "Independent product stacks",
+        "detail": "Each product has its own code and its own database."
+      },
+      "hub": {
+        "name": "Wanger Hub",
+        "detail": "The core service and its API are built and tested. No product is connected yet."
+      },
+      "identity": {
+        "name": "Wanger ID",
+        "detail": "One optional account for several products. Requirements are written; nothing is built."
+      },
+      "api": {
+        "name": "Public APIs",
+        "detail": "No public API is offered today."
+      },
+      "developers": {
+        "name": "Developer integration",
+        "detail": "Developer documentation and keys will follow the first public API."
+      }
+    },
+    "independenceTitle": "One product, one stack",
+    "independenceBody": "Each product can be released, paused or moved without asking the others. The cost is some repeated work. The benefit is that a fault or a breach stays inside one product.",
+    "infrastructureTitle": "Shared principles for infrastructure",
+    "infrastructure": {
+      "replaceable": {
+        "title": "Replaceable suppliers",
+        "body": "Hosting, storage and AI providers sit behind a clear boundary so they can be changed."
+      },
+      "contracts": {
+        "title": "Contracts, not shortcuts",
+        "body": "Products talk to shared services through documented APIs and never through another database."
+      },
+      "graceful": {
+        "title": "Useful when something is down",
+        "body": "A shared service must not become a reason for every product to stop."
+      },
+      "automation": {
+        "title": "Checked automatically",
+        "body": "Code changes run through automated tests before they are merged."
+      }
+    },
+    "identityTitle": "Wanger ID, when it is ready",
+    "identityBody": "A shared account is convenient, and it is also a single target for attackers. We will not add it until these questions have good answers.",
+    "identity": {
+      "consent": "You choose which products are linked to your account.",
+      "protocol": "Sign-in uses open standards: OAuth 2.0 and OpenID Connect.",
+      "session": "Each product keeps its own session. A shared web address is not treated as proof of identity.",
+      "authorization": "Knowing who you are does not grant access. Every product still decides what you may do.",
+      "exit": "You can unlink a product or delete the account."
+    },
+    "securityTitle": "Security boundaries",
+    "securityBody": "Requests between products are treated like requests from the internet: authenticated, limited to what they need, and recorded.",
+    "scaleTitle": "Growing without rewriting",
+    "scaleBody": "Services start small and modular. A part is separated only when it needs different scaling, technology or isolation.",
+    "cta": "See the products"
+  },
+  "about": {
+    "metaTitle": "About Wanger | Mission and principles",
+    "metaDescription": "What Wanger is, why its products are independent, and the principles behind its engineering.",
+    "title": "Technology that explains itself",
+    "lead": "Wanger is a growing ecosystem of independent software products with one way of working.",
+    "missionTitle": "Mission",
+    "missionBody": "To build useful, dependable software for specific needs, and to treat Persian and English speakers as equals from the first version.",
+    "visionTitle": "Vision",
+    "visionBody": "A family of products that people around the world can trust one at a time, and that become more useful when they choose to connect them.",
+    "philosophyTitle": "Engineering philosophy",
+    "philosophy": {
+      "honest": {
+        "title": "Say what is true",
+        "body": "Status, limits and known risks are part of the product. We publish them."
+      },
+      "durable": {
+        "title": "Build for years",
+        "body": "We prefer clear structure and well-known tools to whatever is fastest this week."
+      },
+      "careful": {
+        "title": "Slow down where it matters",
+        "body": "Health records, private messages and client drawings get more checks than a landing page."
+      },
+      "assist": {
+        "title": "AI assists, people decide",
+        "body": "Automation can explain and organize. It does not make medical, structural or editorial decisions."
+      }
+    },
+    "principlesTitle": "Ecosystem principles",
+    "principles": {
+      "choice": "Using one product never requires another.",
+      "data": "Your data stays in the product you gave it to.",
+      "language": "Persian is a first language here, not a translation added later.",
+      "cost": "Free and open-source technology comes first."
+    },
+    "directionTitle": "Long-term direction",
+    "directionBody": "First, complete the products that already exist. Then connect them through the Hub. Only after that, offer shared identity and open interfaces to others.",
+    "directionLink": "Read the platform plan"
+  },
+  "trust": {
+    "metaTitle": "Trust & Security | Wanger",
+    "metaDescription": "Wanger’s privacy principles, security architecture and process for reporting a vulnerability.",
+    "title": "Trust & Security",
+    "lead": "What we do to protect people, what is still unfinished, and how to tell us about a problem.",
+    "certificationTitle": "No certifications to show",
+    "certificationBody": "Wanger holds no security or compliance certification, and no outside auditor has reviewed its products. If that changes, the evidence will be published here.",
+    "privacyTitle": "Privacy principles",
+    "privacy": {
+      "minimum": {
+        "title": "Collect less",
+        "body": "A product should ask only for what a feature needs."
+      },
+      "consent": {
+        "title": "Ask first",
+        "body": "Sending content to an outside AI provider needs explicit consent."
+      },
+      "control": {
+        "title": "Let people leave",
+        "body": "Export and deletion belong in the plan for every product. MedTrack already includes both."
+      }
+    },
+    "dataTitle": "Data protection",
+    "dataBody": "Each product keeps its data in its own database. Products differ in maturity, so check the limits listed on a product’s page before you enter anything personal.",
+    "dataLink": "Check a product’s limits",
+    "architectureTitle": "Security architecture",
+    "architecture": {
+      "server": "Access is checked on the server for every private record. Hiding a button is not protection.",
+      "secrets": "Secret keys stay out of source code and out of the browser.",
+      "least": "Services receive the narrowest permissions that let them work.",
+      "logs": "Logs must not contain passwords, tokens or private content."
+    },
+    "developmentTitle": "Responsible development",
+    "developmentBody": "Changes are tested automatically, dependencies are checked for known vulnerabilities, and features with real risk stay off until they are reviewed.",
+    "websiteTitle": "This website",
+    "websiteBody": "It is a set of static pages. It has no accounts, database, analytics or third-party scripts. Your language choice is stored only in your browser.",
+    "reportTitle": "Report a vulnerability",
+    "reportSteps": {
+      "describe": "Describe the problem, where it is and how to reproduce it.",
+      "protect": "Use test data. Do not open, change or share other people’s information.",
+      "wait": "Give us reasonable time to fix the problem before you publish details."
+    },
+    "reportEmail": "Send reports to {{email}}.",
+    "reportPendingTitle": "A private reporting address is being set up",
+    "reportPendingBody": "Until it is ready, open an issue that asks for private contact. Do not include any details of the vulnerability, because issues are public.",
+    "reportPendingLink": "Ask for private contact",
+    "legalTitle": "Policies"
+  },
+  "updates": {
+    "metaTitle": "Updates | Wanger",
+    "metaDescription": "Announcements, product updates, release notes and technical articles from the Wanger ecosystem.",
+    "articleMetaTitle": "{{title}} | Wanger",
+    "title": "Updates",
+    "lead": "Announcements, releases and technical notes, written when something has actually changed.",
+    "filter": "Type of update",
+    "all": "All",
+    "type": {
+      "announcement": "Announcement",
+      "product-update": "Product update",
+      "technical-article": "Technical article",
+      "release-notes": "Release notes"
+    },
+    "emptyTitle": "Nothing here yet",
+    "emptyBody": "There are no updates of this type.",
+    "related": "Related product",
+    "back": "All updates"
+  },
+  "contact": {
+    "metaTitle": "Contact | Wanger",
+    "metaDescription": "How to reach Wanger, report a problem with a product or disclose a security issue.",
+    "title": "Contact",
+    "lead": "Choose the route that fits your question.",
+    "generalTitle": "General enquiries",
+    "unavailableTitle": "A general contact address is not available yet",
+    "unavailableBody": "We will publish it here when a monitored mailbox exists. Until then we would rather show no form than one that loses your message.",
+    "productTitle": "Product problems and suggestions",
+    "productBody": "These products accept public reports. Do not include personal or confidential information.",
+    "securityTitle": "Security issues",
+    "securityBody": "Please do not describe a vulnerability in public. The Trust & Security page explains what to do.",
+    "securityLink": "How to report a vulnerability",
+    "form": {
+      "intro": "This form opens your own email app with the message filled in. Nothing is sent from this website.",
+      "name": "Your name",
+      "topic": "Topic",
+      "topics": {
+        "general": "General question",
+        "product": "A product",
+        "partnership": "Working together",
+        "press": "Press"
+      },
+      "message": "Message",
+      "messageHint": "Between {{min}} and {{max}} characters.",
+      "submit": "Continue in your email app",
+      "errorName": "Enter your name.",
+      "errorNameLong": "Use a name of {{max}} characters or fewer.",
+      "errorMessage": "Write a message of {{min}} to {{max}} characters.",
+      "openedTitle": "Your email app should now be open",
+      "openedBody": "The message is not sent until you send it there. If nothing opened, write to {{email}}.",
+      "greeting": "From: {{name}}"
+    }
+  },
+  "legal": {
+    "draftTitle": "Draft, not yet legally reviewed",
+    "draftBody": "This text describes how the website works today. It is not final, and it will be reviewed before the official launch.",
+    "updated": "Last changed on {{date}}",
+    "contents": "On this page",
+    "metaTitle": "{{title}} | Wanger",
+    "scope": "This page covers the Wanger website only. Each product has its own terms and privacy information."
+  },
+  "notFound": {
+    "metaTitle": "Page not found | Wanger",
+    "metaDescription": "This page does not exist on the Wanger website.",
+    "title": "This page does not exist",
+    "body": "The address may be mistyped, or the page may have moved.",
+    "home": "Go to the home page",
+    "products": "See all products"
+  }
+}
