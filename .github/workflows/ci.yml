@@ -45,7 +45,7 @@ jobs:
       matrix:
         include:
           - { name: chromium, browser: chromium, projects: http chromium-desktop chromium-mobile }
-          - { name: firefox, browser: firefox, projects: firefox-desktop }
+          - { name: firefox, browser: firefox, projects: firefox-desktop firefox-isolation }
           - { name: webkit desktop, browser: webkit, projects: webkit-desktop }
           - { name: webkit mobile, browser: webkit, projects: webkit-mobile }
     steps:
