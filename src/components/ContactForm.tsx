@@ -5,6 +5,7 @@ import { buildMailtoUrl } from '@/lib/email';
 import { formatNumber } from '@/lib/format';
 import { Alert } from './ui/Alert';
 import { Button } from './ui/Button';
+import { EmailLink } from './ui/EmailLink';
 import { Field } from './ui/Field';
 
 const TOPICS = ['general', 'product', 'partnership', 'press'] as const;
@@ -33,6 +34,7 @@ export function ContactForm({ email, openUrl = openInBrowser }: ContactFormProps
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [opened, setOpened] = useState(false);
+  const [copyResult, setCopyResult] = useState<'copied' | 'copyFailed' | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
 
@@ -53,10 +55,24 @@ export function ContactForm({ email, openUrl = openInBrowser }: ContactFormProps
       ? t('contact.form.errorMessage', limits)
       : null;
 
+  const subject = `Wanger: ${t(`contact.form.topics.${topic}`)}`;
+  const body = `${cleanMessage}\n\n${t('contact.form.greeting', { name: cleanName })}`;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(`${subject}\n\n${body}`);
+      setCopyResult('copied');
+    } catch {
+      // Clipboard access can be missing or refused. The text is still in the form.
+      setCopyResult('copyFailed');
+    }
+  };
+
   const handleSubmit = (event: SyntheticEvent) => {
     event.preventDefault();
     setSubmitted(true);
     setOpened(false);
+    setCopyResult(null);
     if (nameError) {
       nameRef.current?.focus();
       return;
@@ -65,14 +81,18 @@ export function ContactForm({ email, openUrl = openInBrowser }: ContactFormProps
       messageRef.current?.focus();
       return;
     }
-    const body = `${cleanMessage}\n\n${t('contact.form.greeting', { name: cleanName })}`;
-    openUrl(buildMailtoUrl(email, `Wanger: ${t(`contact.form.topics.${topic}`)}`, body));
+    openUrl(buildMailtoUrl(email, subject, body));
     setOpened(true);
   };
 
   return (
     <form noValidate onSubmit={handleSubmit} className="max-w-xl space-y-6">
-      <p className="text-ink-muted">{t('contact.form.intro')}</p>
+      <div className="space-y-3">
+        <p className="text-ink-muted">{t('contact.form.intro')}</p>
+        <p>
+          {t('contact.form.direct')} <EmailLink email={email} />
+        </p>
+      </div>
       <Field label={t('contact.form.name')} error={submitted ? nameError : null}>
         {(control) => (
           <input
@@ -123,11 +143,22 @@ export function ContactForm({ email, openUrl = openInBrowser }: ContactFormProps
         )}
       </Field>
       <Button type="submit">{t('contact.form.submit')}</Button>
+      {/* These regions exist from the start, so screen readers announce what appears in them. */}
+      <div role="status">
+        {opened && (
+          <Alert title={t('contact.form.openedTitle')}>
+            <p>{t('contact.form.openedBody')}</p>
+          </Alert>
+        )}
+      </div>
       {opened && (
-        <Alert title={t('contact.form.openedTitle')} live>
-          <p>{t('contact.form.openedBody', { email })}</p>
-        </Alert>
+        <Button variant="secondary" onClick={() => void handleCopy()}>
+          {t('contact.form.copy')}
+        </Button>
       )}
+      <p role="status" className="text-sm">
+        {copyResult && t(`contact.form.${copyResult}`)}
+      </p>
     </form>
   );
 }

@@ -72,18 +72,29 @@ describe('email', () => {
     expect(toEmailAddress(' hello@example.com ')).toBe('hello@example.com');
   });
 
-  it.each(['a@b', 'a@b.com,c@d.com', 'a@b.com?bcc=x@y.z', 'a b@c.com', 'a%0A@b.com'])(
-    'rejects %s',
-    (value) => {
-      expect(toEmailAddress(value)).toBeNull();
-    },
-  );
+  it.each([
+    'a@b',
+    'a@b.com,c@d.com',
+    'a@b.com?bcc=x@y.z',
+    'a b@c.com',
+    'a%0A@b.com',
+    'a#b@c.com',
+    'a/b@c.com',
+  ])('rejects %s', (value) => {
+    expect(toEmailAddress(value)).toBeNull();
+  });
 
   it('encodes the subject and body so they cannot add headers', () => {
     const url = buildMailtoUrl('a@example.com', 'Hi&bcc=x@y.z', 'line 1\nسلام');
     expect(url).not.toContain('&bcc=');
     expect(new URL(url).searchParams.get('subject')).toBe('Hi&bcc=x@y.z');
-    expect(new URL(url).searchParams.get('body')).toBe('line 1\nسلام');
+    expect(new URL(url).searchParams.get('body')).toBe('line 1\r\nسلام');
+  });
+
+  it('keeps the subject on one line and survives half an emoji', () => {
+    const url = new URL(buildMailtoUrl('a@example.com', 'a\r\nBcc: x', 'cut \ud83d'));
+    expect(url.searchParams.get('subject')).toBe('a Bcc: x');
+    expect(url.searchParams.get('body')).toBe('cut \ufffd');
   });
 });
 

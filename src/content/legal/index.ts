@@ -44,12 +44,28 @@ export const privacyPolicy: LegalDocument = {
       heading: { en: 'What this website collects', fa: 'این وب‌سایت چه چیزی جمع می‌کند' },
       paragraphs: {
         en: [
-          'The website has no accounts, analytics, advertising or tracking. It does not ask for personal information and has no database.',
-          'If a contact form is shown, it opens your own email app. The website does not receive or keep what you type.',
+          'The website has no accounts, analytics, advertising or tracking code, and no database or server program of its own that could receive what you type.',
+          'The product search works inside your browser. Your search words are not sent anywhere.',
         ],
         fa: [
-          'این وب‌سایت حساب کاربری، ابزار آمارگیری، تبلیغات یا ردیابی ندارد. اطلاعات شخصی نمی‌خواهد و پایگاه داده‌ای هم ندارد.',
-          'اگر فرم تماس نمایش داده شود، برنامه‌ی ایمیل خودتان را باز می‌کند. وب‌سایت نوشته‌ی شما را دریافت یا نگهداری نمی‌کند.',
+          'این وب‌سایت حساب کاربری، ابزار آمارگیری، تبلیغات یا کد ردیابی ندارد. پایگاه داده یا برنامه‌ی سروری هم ندارد که نوشته‌ی شما را دریافت کند.',
+          'جست‌وجوی محصولات داخل مرورگر شما انجام می‌شود و واژه‌های جست‌وجو به جایی فرستاده نمی‌شوند.',
+        ],
+      },
+    },
+    {
+      id: 'contact',
+      heading: { en: 'If you contact us', fa: 'اگر با ما تماس بگیرید' },
+      paragraphs: {
+        en: [
+          'The Contact page shows a form only when a monitored mailbox exists. The form asks for your name, a topic and a message, and uses them to prepare an email in your own email app. This website does not send, receive or store them.',
+          'If you then send the email, your email provider and ours process it, including your address, name and message. How long we keep such emails will be stated here before the mailbox opens.',
+          'Reports on GitHub are public. GitHub handles them under its own privacy policy, so do not include personal information.',
+        ],
+        fa: [
+          'صفحه‌ی تماس فقط زمانی فرم نشان می‌دهد که صندوق ایمیلی با پاسخ‌گویی منظم وجود داشته باشد. فرم نام، موضوع و پیام شما را می‌خواهد تا ایمیلی در برنامه‌ی ایمیل خودتان آماده کند. این وب‌سایت آن‌ها را ارسال، دریافت یا ذخیره نمی‌کند.',
+          'اگر آن ایمیل را بفرستید، سرویس ایمیل شما و ما آن را پردازش می‌کنند؛ از جمله نشانی، نام و پیام شما. مدت نگهداری این ایمیل‌ها پیش از باز شدن صندوق همین‌جا نوشته می‌شود.',
+          'گزارش‌های GitHub عمومی هستند و GitHub آن‌ها را طبق سیاست حریم خصوصی خودش مدیریت می‌کند؛ پس اطلاعات شخصی در آن‌ها ننویسید.',
         ],
       },
     },
@@ -58,12 +74,12 @@ export const privacyPolicy: LegalDocument = {
       heading: { en: 'Hosting', fa: 'میزبانی' },
       paragraphs: {
         en: [
-          'Like every website, this one is delivered by a hosting provider. The provider receives technical data such as your IP address and browser type in order to send the page and protect the service.',
-          'The provider will be named here once hosting is final.',
+          'Every website needs a hosting provider to deliver its pages. The provider can process technical request data, such as your IP address, browser type, the page you asked for and the time, and may keep it in logs.',
+          'No hosting provider has been chosen for the official website. Its name, the data it processes and how long it keeps logs will be stated here before launch.',
         ],
         fa: [
-          'این وب‌سایت مانند هر سایت دیگری از طریق یک شرکت میزبانی ارائه می‌شود. میزبان برای ارسال صفحه و محافظت از سرویس، داده‌های فنی مانند نشانی IP و نوع مرورگر شما را دریافت می‌کند.',
-          'پس از نهایی شدن میزبانی، نام این شرکت همین‌جا نوشته می‌شود.',
+          'هر وب‌سایتی برای نمایش صفحه‌هایش به یک شرکت میزبانی نیاز دارد. میزبان می‌تواند داده‌های فنی درخواست مانند نشانی IP، نوع مرورگر، صفحه‌ی درخواستی و زمان آن را پردازش و شاید در گزارش‌های خود نگهداری کند.',
+          'هنوز شرکت میزبانی برای وب‌سایت رسمی انتخاب نشده است. نام آن، داده‌هایی که پردازش می‌کند و مدت نگهداری گزارش‌ها پیش از راه‌اندازی همین‌جا نوشته می‌شود.',
         ],
       },
     },
@@ -72,10 +88,10 @@ export const privacyPolicy: LegalDocument = {
       heading: { en: 'What is stored in your browser', fa: 'چه چیزی در مرورگر شما ذخیره می‌شود' },
       paragraphs: {
         en: [
-          'If you choose a language, that choice is saved in your browser’s local storage. It never leaves your device. The Cookie Policy explains how to remove it.',
+          'If you use the language switcher, your choice is saved in your browser’s local storage. This is not a cookie: the browser does not send it with requests, and this website does not transmit it. The Cookie Policy explains how to remove it.',
         ],
         fa: [
-          'اگر زبانی را انتخاب کنید، همان انتخاب در حافظه‌ی محلی مرورگر شما ذخیره می‌شود و از دستگاهتان خارج نمی‌شود. روش پاک کردن آن در سیاست کوکی آمده است.',
+          'اگر زبان را عوض کنید، انتخاب شما در حافظه‌ی محلی مرورگر ذخیره می‌شود. این با کوکی فرق دارد: مرورگر آن را همراه درخواست‌ها نمی‌فرستد و این وب‌سایت هم آن را ارسال نمی‌کند. روش پاک کردن آن در سیاست کوکی آمده است.',
         ],
       },
     },
@@ -84,10 +100,10 @@ export const privacyPolicy: LegalDocument = {
       heading: { en: 'Wanger products', fa: 'محصولات Wanger' },
       paragraphs: {
         en: [
-          'Products are separate services and handle data differently. Read the privacy policy of a product before you use it. Links to these policies are on the product pages.',
+          'Products are separate services and handle data differently. Read the privacy policy of a product before you use it. Where a product has published one, its page links to it.',
         ],
         fa: [
-          'محصولات، سرویس‌های جداگانه‌ای هستند و با داده به شکل‌های متفاوتی برخورد می‌کنند. پیش از استفاده از هر محصول، سیاست حریم خصوصی همان محصول را بخوانید. پیوند آن‌ها در صفحه‌ی محصولات قرار دارد.',
+          'محصولات، سرویس‌های جداگانه‌ای هستند و با داده به شکل‌های متفاوتی برخورد می‌کنند. پیش از استفاده از هر محصول، سیاست حریم خصوصی همان محصول را بخوانید. اگر محصولی چنین سندی منتشر کرده باشد، پیوندش در صفحه‌ی همان محصول هست.',
         ],
       },
     },
@@ -96,10 +112,10 @@ export const privacyPolicy: LegalDocument = {
       heading: { en: 'Your rights', fa: 'حقوق شما' },
       paragraphs: {
         en: [
-          'Depending on where you live, the law may give you the right to see, correct or delete data about you. This website keeps no such data. For a product, use the contact route in that product’s own policy.',
+          'Depending on where you live, the law may give you the right to see, correct or delete data about you. The website itself has no records about you, but a hosting provider or an email mailbox may. The way to make a request will be added here together with the operator’s details. For a product, use the contact route in that product’s own policy.',
         ],
         fa: [
-          'بسته به محل زندگی شما، ممکن است قانون حق دیدن، اصلاح یا حذف داده‌هایتان را به شما بدهد. این وب‌سایت چنین داده‌ای نگه نمی‌دارد. برای هر محصول، از راه تماس نوشته‌شده در سیاست همان محصول استفاده کنید.',
+          'بسته به محل زندگی شما، ممکن است قانون حق دیدن، اصلاح یا حذف داده‌هایتان را به شما بدهد. خود وب‌سایت پرونده‌ای درباره‌ی شما ندارد، اما شرکت میزبانی یا صندوق ایمیل ممکن است داشته باشد. راه ثبت درخواست همراه با مشخصات گرداننده همین‌جا افزوده می‌شود. برای هر محصول، از راه تماس نوشته‌شده در سیاست همان محصول استفاده کنید.',
         ],
       },
     },
@@ -134,11 +150,11 @@ export const termsOfService: LegalDocument = {
       heading: { en: 'Accuracy', fa: 'دقت اطلاعات' },
       paragraphs: {
         en: [
-          'We check product information against each project and show the date of the last check. Products change, so details may be out of date. Plans are not promises.',
+          'We check product information against each project and show the date of the last check. Products change, so details may be out of date or wrong. Plans are not promises.',
           'Nothing here is medical, structural, legal or other professional advice.',
         ],
         fa: [
-          'اطلاعات محصولات را با هر پروژه تطبیق می‌دهیم و تاریخ آخرین بررسی را نشان می‌دهیم. محصولات تغییر می‌کنند، پس ممکن است جزئیاتی قدیمی شده باشد. برنامه‌های آینده تعهد به شمار نمی‌آیند.',
+          'اطلاعات محصولات را با هر پروژه تطبیق می‌دهیم و تاریخ آخرین بررسی را نشان می‌دهیم. محصولات تغییر می‌کنند، پس ممکن است جزئیاتی قدیمی یا نادرست باشد. برنامه‌های آینده تعهد به شمار نمی‌آیند.',
           'هیچ بخشی از این سایت توصیه‌ی پزشکی، سازه‌ای، حقوقی یا تخصصی دیگر نیست.',
         ],
       },
@@ -148,10 +164,10 @@ export const termsOfService: LegalDocument = {
       heading: { en: 'Acceptable use', fa: 'استفاده‌ی مجاز' },
       paragraphs: {
         en: [
-          'Do not disrupt the website, try to gain access you were not given, or present its content as your own product. Security research that follows the process on the Trust & Security page is welcome.',
+          'Do not disrupt the website, try to gain access you were not given, or present its content as your own product. If you find a security problem, follow the Trust & Security page. This is not permission to test Wanger products or services run by others.',
         ],
         fa: [
-          'در کار وب‌سایت اختلال ایجاد نکنید، برای دسترسی غیرمجاز تلاش نکنید و محتوای آن را به نام محصول خودتان ارائه ندهید. از پژوهش امنیتی مطابق روش صفحه‌ی اعتماد و امنیت استقبال می‌کنیم.',
+          'در کار وب‌سایت اختلال ایجاد نکنید، برای دسترسی غیرمجاز تلاش نکنید و محتوای آن را به نام محصول خودتان ارائه ندهید. اگر مشکلی امنیتی پیدا کردید، طبق صفحه‌ی اعتماد و امنیت عمل کنید. این بند اجازه‌ی آزمایش محصولات Wanger یا سرویس‌های دیگران نیست.',
         ],
       },
     },
@@ -207,10 +223,10 @@ export const cookiePolicy: LegalDocument = {
       heading: { en: 'Cookies', fa: 'کوکی‌ها' },
       paragraphs: {
         en: [
-          'This website does not set any cookies. That is why you do not see a consent banner. If the hosting provider ever adds a cookie needed for security, it will be listed here.',
+          'This website does not set any cookies. That is why you do not see a consent banner. A hosting provider can add cookies of its own, for example for security. We will check this on the real hosting before launch and list any cookie here.',
         ],
         fa: [
-          'این وب‌سایت هیچ کوکی‌ای ایجاد نمی‌کند و به همین دلیل پنجره‌ی رضایت نمی‌بینید. اگر روزی شرکت میزبانی کوکی لازمی برای امنیت اضافه کند، در همین صفحه نوشته می‌شود.',
+          'این وب‌سایت هیچ کوکی‌ای ایجاد نمی‌کند و به همین دلیل پنجره‌ی رضایت نمی‌بینید. شرکت میزبانی ممکن است کوکی خودش را اضافه کند، مثلاً برای امنیت. پیش از راه‌اندازی این را روی میزبان واقعی بررسی می‌کنیم و هر کوکی را همین‌جا می‌نویسیم.',
         ],
       },
     },
@@ -219,10 +235,10 @@ export const cookiePolicy: LegalDocument = {
       heading: { en: 'Your language choice', fa: 'زبان انتخابی شما' },
       paragraphs: {
         en: [
-          'When you use the language switcher, your browser stores one item named “wanger.language” with the value “en” or “fa”. It is used to open the home page in your language and is not sent to us.',
+          'When you use the language switcher, your browser stores one item in local storage, named “wanger.language” with the value “en” or “fa”. It stays until you remove it, is used to open the home page in your language, and is not sent to us.',
         ],
         fa: [
-          'وقتی زبان را عوض می‌کنید، مرورگر شما یک مورد با نام «wanger.language» و مقدار «en» یا «fa» ذخیره می‌کند. از آن فقط برای باز کردن صفحه‌ی اصلی به زبان شما استفاده می‌شود و برای ما ارسال نمی‌شود.',
+          'وقتی زبان را عوض می‌کنید، مرورگر شما یک مورد با نام «wanger.language» و مقدار «en» یا «fa» ذخیره می‌کند. این مورد در حافظه‌ی محلی می‌ماند تا آن را پاک کنید. از آن فقط برای باز کردن صفحه‌ی اصلی به زبان شما استفاده می‌شود و برای ما ارسال نمی‌شود.',
         ],
       },
     },
