@@ -7,6 +7,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com) and [Semanti
 ### Changed
 
 - Every product feature now has its own status: available, built, in development or planned.
+- Couples pages warn against private information first and state that anyone with the link can read and change a shared space.
+- Search descriptions include the product status, and only a product that people can use is marked up as software.
 - MedTrack is listed as in development, and its launch button is gone, because the app no longer loads at its public address.
 - Product, platform, trust and legal texts no longer describe goals or untested code as finished.
 - The contact form always shows the address, offers the message for copying and says that nothing has been sent yet.

@@ -28,9 +28,16 @@ Generated into `dist/_headers` by `src/seo/files.ts`. End-to-end tests run with 
 - `Content-Security-Policy`: everything off by default, own files only, no inline code, no framing.
 - `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and the cross-origin opener and resource policies.
 - `Strict-Transport-Security` leaves out `includeSubDomains`, because it would affect every product.
+- `Cross-Origin-Opener-Policy: same-origin` cuts the tie to a site that opens this one in a window. The website itself opens no popups and has no sign-in, and its outside links use `noopener`.
 - `X-Robots-Tag: noindex` on every build that is not production.
 
-They take effect only on a host that reads `_headers`, such as Cloudflare Pages. Another host needs the same rules in its own format.
+The headers take effect only on a host that reads `_headers`, such as Cloudflare Pages. Another host needs the same rules in its own format.
+
+### Limits of the Firefox tests
+
+The `firefox-desktop` project sets `browser.tabs.remote.useCrossOriginOpenerPolicy` to `false`. With the policy on, Firefox moves each page to a new process, and Playwright then sometimes misses the load event of a page that did load ([Mozilla bug 1706353](https://bugzilla.mozilla.org/show_bug.cgi?id=1706353)). The setting exists only in the test browser. The site sends the same header to everyone, and `server.spec.ts` fails when it is missing or weaker.
+
+What this leaves open: most Firefox tests run without that isolation. `isolation.spec.ts` runs in Firefox with normal settings, and checks the cut-off window and one path through the site. It does not repeat every page. When Playwright no longer needs the setting, remove it.
 
 ## Remaining risks
 
