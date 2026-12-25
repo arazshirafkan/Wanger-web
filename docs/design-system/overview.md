@@ -64,4 +64,4 @@ No approved logo was found in any Wanger repository. The site uses the name set 
 
 ## Screenshots
 
-The product images show the public Architect preview and MedTrack sign-in page, captured on 25 December 2026 at 1280 × 800. They contain no user data. The owner has not formally approved them.
+The product images show the public Architect preview and MedTrack sign-in page, captured on 25 December 2026 at 1280 × 800. MedTrack's caption says that this was before its address changed. They contain no user data. The owner has not formally approved them.

@@ -4,7 +4,18 @@ This project follows [Keep a Changelog](https://keepachangelog.com) and [Semanti
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- Every product feature now has its own status: available, built, in development or planned.
+- MedTrack is listed as in development, and its launch button is gone, because the app no longer loads at its public address.
+- Product, platform, trust and legal texts no longer describe goals or untested code as finished.
+- The contact form always shows the address, offers the message for copying and says that nothing has been sent yet.
+- The local preview server refuses other methods and malformed paths, and redirects `.html` addresses like Cloudflare Pages.
+
+### Added
+
+- Browser tests in Firefox and WebKit, on every page, and tests of a build with production settings.
+- `npm run check:links`, which also runs weekly in CI.
 
 ## [0.1.0] - 2026-12-25
 

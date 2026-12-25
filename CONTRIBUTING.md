@@ -35,6 +35,6 @@ Use [Conventional Commits](https://www.conventionalcommits.org): `feat: add prod
 | ------------------------------- | --------------------------------------------------- |
 | Logic in `lib`, `config`, `seo` | Unit test next to the code                          |
 | Component or page behaviour     | Integration test in both languages where it matters |
-| New page                        | Add its path to `pageUrls` in `e2e/fixtures.ts`     |
+| New page                        | Nothing to add: the browser tests find every page   |
 
 Run `npm run check` and `npm run test:e2e` before you open a pull request.

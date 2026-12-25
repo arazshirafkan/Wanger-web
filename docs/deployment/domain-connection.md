@@ -2,18 +2,18 @@
 
 **No domain has been bought, registered or checked for availability.** The addresses below are proposals. Tests make sure that the website never links to them.
 
-| Address                | Intended use  | Today                    |
-| ---------------------- | ------------- | ------------------------ |
-| `wanger.com`           | This website  | Not deployed             |
-| `architect.wanger.com` | Architect     | Public preview on Render |
-| `academy.wanger.com`   | Academy       | No hosted service        |
-| `medtrack.wanger.com`  | MedTrack      | Beta on GitHub Pages     |
-| `couples.wanger.com`   | Couples       | No confirmed address     |
-| `hub.wanger.com`       | Hub           | No public interface      |
-| `platform.wanger.com`  | Platform      | Nothing built            |
-| `docs.wanger.com`      | Documentation | Nothing built            |
-| `status.wanger.com`    | Status page   | Nothing built            |
-| `api.wanger.com`       | Public API    | Nothing built            |
+| Address                | Intended use  | Today                     |
+| ---------------------- | ------------- | ------------------------- |
+| `wanger.com`           | This website  | Not deployed              |
+| `architect.wanger.com` | Architect     | Public preview on Render  |
+| `academy.wanger.com`   | Academy       | No hosted service         |
+| `medtrack.wanger.com`  | MedTrack      | Offline, see the registry |
+| `couples.wanger.com`   | Couples       | No confirmed address      |
+| `hub.wanger.com`       | Hub           | No public interface       |
+| `platform.wanger.com`  | Platform      | Nothing built             |
+| `docs.wanger.com`      | Documentation | Nothing built             |
+| `status.wanger.com`    | Status page   | Nothing built             |
+| `api.wanger.com`       | Public API    | Nothing built             |
 
 ## Before buying
 

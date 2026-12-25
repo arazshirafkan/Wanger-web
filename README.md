@@ -2,7 +2,7 @@
 
 The official website of the Wanger technology ecosystem: **One Ecosystem. Multiple Products. One Vision.**
 
-It presents every Wanger product, in English and Persian, with a release status taken from the product's own repository.
+It presents every Wanger product, in English and Persian, with a release status checked against the product's own repository.
 
 **State:** preview-ready. Not deployed, no domain connected, legal text not reviewed. See [what is open](docs/roadmap.md).
 
@@ -31,19 +31,20 @@ No configuration is needed. Optional public settings are described in [`.env.exa
 
 ## Commands
 
-| Command            | What it does                                                           |
-| ------------------ | ---------------------------------------------------------------------- |
-| `npm run dev`      | Development server                                                     |
-| `npm run build`    | Type check, build and prerender into `dist/`                           |
-| `npm run preview`  | Serve `dist/` like Cloudflare Pages, with its headers and 404 pages    |
-| `npm test`         | Unit and integration tests                                             |
-| `npm run test:e2e` | Browser and accessibility tests on `dist/` (run `npm run build` first) |
-| `npm run lint`     | ESLint with type information                                           |
-| `npm run format`   | Format with Prettier                                                   |
-| `npm run audit`    | Check dependencies for known vulnerabilities                           |
-| `npm run check`    | Format check, lint, tests and build                                    |
+| Command               | What it does                                                           |
+| --------------------- | ---------------------------------------------------------------------- |
+| `npm run dev`         | Development server                                                     |
+| `npm run build`       | Type check, build and prerender into `dist/`                           |
+| `npm run preview`     | Serve `dist/` like Cloudflare Pages. Local use only, not a server      |
+| `npm test`            | Unit and integration tests                                             |
+| `npm run test:e2e`    | Browser and accessibility tests on `dist/` (run `npm run build` first) |
+| `npm run lint`        | ESLint with type information                                           |
+| `npm run format`      | Format with Prettier                                                   |
+| `npm run audit`       | Check dependencies for known vulnerabilities                           |
+| `npm run check:links` | Open every external link in `dist/`, including the files an app needs  |
+| `npm run check`       | Format check, lint, tests and build                                    |
 
-The first end-to-end run on a new machine needs `npx playwright install chromium`.
+The first end-to-end run on a new machine needs `npx playwright install`. To use one browser only: `npm run test:e2e -- --project chromium-desktop`.
 
 ## Structure
 

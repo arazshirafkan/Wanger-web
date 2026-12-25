@@ -28,7 +28,7 @@ Add an entry to `updates.ts` with a unique `slug`, a `type`, an ISO `date` and b
 
 ## Contact
 
-`VITE_CONTACT_EMAIL` turns on the contact form. The form opens the visitor's own email app, and the page says so. Without the setting, the page explains that no address exists.
+`VITE_CONTACT_EMAIL` turns on the contact form. The form asks the browser to open the visitor's own email app. The website cannot know whether that worked or whether the message was sent, so the text must never say that it was. The address stays visible, and the message can be copied. Without the setting, the page explains that no address exists.
 
 Set it only to a mailbox that somebody reads. A form that sends from the website itself would need a backend, spam protection and a privacy review.
 
