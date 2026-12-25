@@ -36,7 +36,7 @@ They take effect only on a host that reads `_headers`, such as Cloudflare Pages.
 | ---------------------------------------------------- | ------ | -------------------------------------------------------------------------------------- |
 | No private channel for vulnerability reports         | Medium | Owner: enable private vulnerability reporting on GitHub, and set `VITE_SECURITY_EMAIL` |
 | Headers not yet checked on real hosting              | Low    | Check on the first deployment                                                          |
-| `main` may have no branch protection                 | Low    | Owner: require CI and a review                                                         |
+| `main` has no branch protection                      | Low    | Owner: require CI and a review                                                         |
 | Compromised dependency                               | Low    | Lock file, weekly audit, Dependabot                                                    |
 | Linked products have open security work of their own | Medium | Product pages show the limits first. Review again before each status change.           |
 
