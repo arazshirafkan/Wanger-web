@@ -24,13 +24,12 @@ Only the main website domain is selected for the first deployment. Product subdo
 
 Create a Pages project from `arazshirafkan/Wanger-web`:
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `main` |
-| Framework preset | None |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Node.js | Read from `.nvmrc` |
+| Setting                | Value              |
+| Production branch      | `main`             |
+| Framework preset       | None               |
+| Build command          | `npm run build`    |
+| Build output directory | `dist`             |
+| Node.js                | Read from `.nvmrc` |
 
 Add `wanger.uk` as the Pages custom domain. Add `www.wanger.uk` only as a redirect to the canonical root domain. Let Pages/Cloudflare create or validate the required DNS records; do not guess an origin IP or overwrite unrelated records.
 
