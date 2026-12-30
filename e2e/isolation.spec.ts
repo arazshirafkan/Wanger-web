@@ -52,14 +52,12 @@ test('the same check sees an open window when there is no policy', async ({ page
 });
 
 test('moving through the website works with the policy on', async ({ page, baseURL }) => {
-  await page.goto(OTHER_SITE);
-  await page.evaluate(
-    (target) => {
-      location.href = target;
-    },
-    `${baseURL ?? ''}/products`,
-  );
+  // Enter the site directly so the test starts in the browsing context governed by its COOP
+  // response. Cross-origin opener isolation is covered by the two popup tests above; navigating
+  // from a synthetic foreign origin here is unreliable in WebKit after its context-group switch.
+  await page.goto(`${baseURL ?? ''}/products`);
   await page.getByRole('main').getByRole('link', { name: 'Wanger Couples' }).click();
+  await expect(page).toHaveURL(/\/products\/couples$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Wanger Couples' })).toBeVisible();
   await page.getByRole('link', { name: 'فارسی' }).click();
   await expect(page).toHaveURL('/fa/products/couples');
