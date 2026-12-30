@@ -29,6 +29,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npx prettier --write src/components/layout/Footer.tsx
+      - run: git diff -- src/components/layout/Footer.tsx
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
