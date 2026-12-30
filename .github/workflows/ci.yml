@@ -29,8 +29,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx prettier --write README.md docs/deployment/cloudflare-pages.md docs/deployment/cloudflare-workers.md docs/deployment/domain-connection.md
-      - run: git diff -- README.md docs/deployment/cloudflare-pages.md docs/deployment/cloudflare-workers.md docs/deployment/domain-connection.md
+      - run: npx prettier --write README.md docs/deployment/cloudflare-pages.md docs/deployment/cloudflare-workers.md docs/deployment/domain-connection.md scripts/check-production.mjs
+      - run: git diff -- README.md docs/deployment/cloudflare-pages.md docs/deployment/cloudflare-workers.md docs/deployment/domain-connection.md scripts/check-production.mjs
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
