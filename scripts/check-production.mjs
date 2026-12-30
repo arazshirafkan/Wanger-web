@@ -66,8 +66,16 @@ assert.equal(new URL(location).href, `${origin}${redirectPath}`);
 pass('www returns HTTP 301 to apex and preserves path and query');
 
 const persian = await request(`${origin}/fa/`, { redirect: 'manual' });
-assert.equal(persian.status, 200, `Persian home page returned HTTP ${persian.status}`);
-pass('Persian home page returns HTTP 200');
+if (persian.status === 307) {
+  const location = new URL(persian.headers.get('location') ?? '', origin);
+  assert.equal(location.origin, origin, 'Persian route redirected outside the canonical host');
+  assert.ok(['/fa', '/fa/'].includes(location.pathname), 'Persian route redirected to an unexpected path');
+  const resolvedPersian = await request(location.href, { redirect: 'manual' });
+  assert.equal(resolvedPersian.status, 200, `Persian home page destination returned HTTP ${resolvedPersian.status}`);
+} else {
+  assert.equal(persian.status, 200, `Persian home page returned HTTP ${persian.status}`);
+}
+pass('Persian home route resolves to HTTP 200 on the canonical host');
 
 const missing = await request(`${origin}/__wanger-production-smoke-404__`, { redirect: 'manual' });
 assert.equal(missing.status, 404, `Unknown route returned HTTP ${missing.status}`);
