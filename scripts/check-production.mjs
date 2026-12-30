@@ -27,7 +27,7 @@ const html = await home.text();
 pass('Apex home page returns HTTP 200 HTML');
 assert.match(
   html,
-  /Powered by Araz Shirafkan\\s*&amp;\\s*Kimia Seifi|Powered by Araz Shirafkan\\s*&\\s*Kimia Seifi/,
+  /Powered by Araz Shirafkan\s*&amp;\s*Kimia Seifi|Powered by Araz Shirafkan\s*&\s*Kimia Seifi/,
 );
 assert.ok(html.indexOf('Powered by Araz Shirafkan') < html.lastIndexOf('</footer>'));
 pass('Creator credit is present inside the footer');
