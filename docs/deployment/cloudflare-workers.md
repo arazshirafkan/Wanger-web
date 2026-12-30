@@ -37,11 +37,11 @@ The current production deployments were uploaded with Wrangler. GitHub Actions v
 
 These variables are compiled into the static assets. They are not runtime Worker secrets:
 
-| Variable | Production value |
-| --- | --- |
-| `VITE_SITE_URL` | `https://wanger.uk` |
-| `VITE_ALLOW_INDEXING` | `true` |
-| `VITE_CONTACT_EMAIL` | Only set to a monitored mailbox |
+| Variable              | Production value                         |
+| --------------------- | ---------------------------------------- |
+| `VITE_SITE_URL`       | `https://wanger.uk`                      |
+| `VITE_ALLOW_INDEXING` | `true`                                   |
+| `VITE_CONTACT_EMAIL`  | Only set to a monitored mailbox          |
 | `VITE_SECURITY_EMAIL` | Only set to a monitored security mailbox |
 
 All `VITE_*` values are public. Never place API tokens, passwords or private keys in them. Preview builds must remain non-indexable. The build intentionally rejects invalid origins and indexing without a valid site URL.
