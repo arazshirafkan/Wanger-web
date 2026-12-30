@@ -4,19 +4,19 @@ The production website is deployed to the Cloudflare Worker `wanger-web`. The `w
 
 ## Website addresses
 
-| Address | Intended use | Verified Cloudflare configuration |
-| --- | --- | --- |
-| `wanger.uk` | Main website and canonical origin | Enabled custom domain on production Worker `wanger-web` |
-| `www.wanger.uk` | Redirect to `https://wanger.uk` | Enabled custom domain plus an active 301 redirect rule |
-| `architect.wanger.uk` | Architect product | Separate product address; migration not approved |
-| `academy.wanger.uk` | Academy product | Proposed; no hosting confirmed |
-| `medtrack.wanger.uk` | MedTrack product | Proposed; restore and verify service before promotion |
-| `couples.wanger.uk` | Couples product | Proposed; no public address confirmed |
-| `hub.wanger.uk` | Hub | Proposed; no public interface |
-| `platform.wanger.uk` | Platform | Proposed; no public interface |
-| `docs.wanger.uk` | Documentation | Proposed; not deployed |
-| `status.wanger.uk` | Status page | Proposed; not deployed |
-| `api.wanger.uk` | Public API | Proposed; no public API confirmed |
+| Address               | Intended use                      | Verified Cloudflare configuration                       |
+| --------------------- | --------------------------------- | ------------------------------------------------------- |
+| `wanger.uk`           | Main website and canonical origin | Enabled custom domain on production Worker `wanger-web` |
+| `www.wanger.uk`       | Redirect to `https://wanger.uk`   | Enabled custom domain plus an active 301 redirect rule  |
+| `architect.wanger.uk` | Architect product                 | Separate product address; migration not approved        |
+| `academy.wanger.uk`   | Academy product                   | Proposed; no hosting confirmed                          |
+| `medtrack.wanger.uk`  | MedTrack product                  | Proposed; restore and verify service before promotion   |
+| `couples.wanger.uk`   | Couples product                   | Proposed; no public address confirmed                   |
+| `hub.wanger.uk`       | Hub                               | Proposed; no public interface                           |
+| `platform.wanger.uk`  | Platform                          | Proposed; no public interface                           |
+| `docs.wanger.uk`      | Documentation                     | Proposed; not deployed                                  |
+| `status.wanger.uk`    | Status page                       | Proposed; not deployed                                  |
+| `api.wanger.uk`      | Public API                        | Proposed; no public API confirmed                       |
 
 Only the main website is hosted on this Worker. Product subdomains are not permission to move or expose a product. Each product keeps its own hosting, backend, database and authentication until its owner approves a migration.
 
@@ -34,13 +34,13 @@ Only the main website is hosted on this Worker. Product subdomains are not permi
 
 The repository contains `wrangler.jsonc`:
 
-| Setting | Value |
-| --- | --- |
-| Worker name | `wanger-web` |
-| Compatibility date | `2026-12-17` |
-| Static assets directory | `./dist` |
-| HTML handling | `auto-trailing-slash` |
-| Not found handling | `404-page` |
+| Setting                 | Value                 |
+| ----------------------- | --------------------- |
+| Worker name             | `wanger-web`          |
+| Compatibility date      | `2026-12-17`           |
+| Static assets directory | `./dist`              |
+| HTML handling           | `auto-trailing-slash` |
+| Not found handling      | `404-page`            |
 
 Build and deploy from the repository root:
 
