@@ -12,7 +12,8 @@ Needs the owner, most urgent first:
 - [ ] Legal details and legal review: [list](content/content-management.md#legal-pages)
 - [ ] A monitored contact mailbox and security mailbox
 - [ ] Approved logo, icon and product screenshots
-- [ ] Domain purchase and Cloudflare Pages project
+- [x] Register the production domain `wanger.uk` with Cloudflare
+- [ ] Create the Cloudflare Pages project and connect `wanger.uk`
 - [ ] A public address for Couples, or confirmation that there is none yet. It needs personal sign-in before it is promoted
 - [ ] The name of the hosting provider and mailbox retention times, for the Privacy Policy
 - [ ] A native Persian reader's review
