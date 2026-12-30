@@ -33,19 +33,19 @@ No configuration is needed for local development. Optional public build settings
 
 ## Commands
 
-| Command               | What it does                                                           |
-| --------------------- | ---------------------------------------------------------------------- |
-| `npm run dev`         | Development server                                                     |
-| `npm run build`       | Type check, build and prerender into `dist/`                           |
-| `npm run preview`     | Serve `dist/` locally                                                  |
-| `npm test`            | Unit and integration tests                                             |
-| `npm run test:e2e`    | Browser and accessibility tests on the built site                      |
-| `npm run lint`        | ESLint with type information                                           |
-| `npm run format`      | Format with Prettier                                                   |
-| `npm run audit`       | Check dependencies for known vulnerabilities                           |
-| `npm run check:links` | Open every external link in `dist/`                                    |
+| Command                    | What it does                                                       |
+| -------------------------- | ------------------------------------------------------------------ |
+| `npm run dev`              | Development server                                                 |
+| `npm run build`            | Type check, build and prerender into `dist/`                       |
+| `npm run preview`          | Serve `dist/` locally                                              |
+| `npm test`                 | Unit and integration tests                                         |
+| `npm run test:e2e`         | Browser and accessibility tests on the built site                  |
+| `npm run lint`             | ESLint with type information                                       |
+| `npm run format`           | Format with Prettier                                               |
+| `npm run audit`            | Check dependencies for known vulnerabilities                       |
+| `npm run check:links`      | Open every external link in `dist/`                                |
 | `npm run check:production` | Check the live domain, canonical host, robots, sitemap and headers |
-| `npm run check`       | Format check, lint, tests and build                                    |
+| `npm run check`            | Format check, lint, tests and build                                |
 
 The first end-to-end run on a new machine needs `npx playwright install`. To use one browser only: `npm run test:e2e -- --project chromium-desktop`.
 
