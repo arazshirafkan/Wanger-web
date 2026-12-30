@@ -69,9 +69,16 @@ const persian = await request(`${origin}/fa/`, { redirect: 'manual' });
 if (persian.status === 307) {
   const location = new URL(persian.headers.get('location') ?? '', origin);
   assert.equal(location.origin, origin, 'Persian route redirected outside the canonical host');
-  assert.ok(['/fa', '/fa/'].includes(location.pathname), 'Persian route redirected to an unexpected path');
+  assert.ok(
+    ['/fa', '/fa/'].includes(location.pathname),
+    'Persian route redirected to an unexpected path',
+  );
   const resolvedPersian = await request(location.href, { redirect: 'manual' });
-  assert.equal(resolvedPersian.status, 200, `Persian home page destination returned HTTP ${resolvedPersian.status}`);
+  assert.equal(
+    resolvedPersian.status,
+    200,
+    `Persian home page destination returned HTTP ${resolvedPersian.status}`,
+  );
 } else {
   assert.equal(persian.status, 200, `Persian home page returned HTTP ${persian.status}`);
 }
