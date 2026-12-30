@@ -77,6 +77,14 @@ export function Footer() {
         <p>{t('footer.copyright', { year: formatYear(COPYRIGHT_YEAR, language) })}</p>
         {!siteConfig.allowIndexing && <p>{t('footer.preview')}</p>}
       </div>
+      <div className="container-page border-t border-navy-800 py-3">
+        <p
+          dir="ltr"
+          className="text-left text-[0.6875rem] leading-5 text-on-navy-muted/70"
+        >
+          Powered by Araz Shirafkan &amp; Kimia Seifi
+        </p>
+      </div>
     </footer>
   );
 }
