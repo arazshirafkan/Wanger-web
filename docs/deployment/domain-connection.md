@@ -1,42 +1,65 @@
 # Domain connection
 
-**No domain has been bought, registered or checked for availability.** The addresses below are proposals. Tests make sure that the website never links to them.
+The owner has registered **`wanger.uk`** with Cloudflare Registrar. The zone is active in the owner's Cloudflare-managed account, but the website is not deployed and no website DNS records have been created yet.
 
-| Address                | Intended use  | Today                     |
-| ---------------------- | ------------- | ------------------------- |
-| `wanger.com`           | This website  | Not deployed              |
-| `architect.wanger.com` | Architect     | Public preview on Render  |
-| `academy.wanger.com`   | Academy       | No hosted service         |
-| `medtrack.wanger.com`  | MedTrack      | Offline, see the registry |
-| `couples.wanger.com`   | Couples       | No confirmed address      |
-| `hub.wanger.com`       | Hub           | No public interface       |
-| `platform.wanger.com`  | Platform      | Nothing built             |
-| `docs.wanger.com`      | Documentation | Nothing built             |
-| `status.wanger.com`    | Status page   | Nothing built             |
-| `api.wanger.com`       | Public API    | Nothing built             |
+## Website addresses
 
-## Before buying
+| Address | Intended use | Current state |
+| --- | --- | --- |
+| `wanger.uk` | Main website and canonical origin | Registered; not connected to Pages |
+| `www.wanger.uk` | Redirect to `https://wanger.uk` | Not configured |
+| `architect.wanger.uk` | Architect product | Proposed; keep its current hosting until a separately approved migration |
+| `academy.wanger.uk` | Academy product | Proposed; no hosting confirmed |
+| `medtrack.wanger.uk` | MedTrack product | Proposed; service availability must be restored and verified first |
+| `couples.wanger.uk` | Couples product | Proposed; no public address confirmed |
+| `hub.wanger.uk` | Hub | Proposed; no public interface |
+| `platform.wanger.uk` | Platform | Proposed; no public interface |
+| `docs.wanger.uk` | Documentation | Proposed; not deployed |
+| `status.wanger.uk` | Status page | Proposed; not deployed |
+| `api.wanger.uk` | Public API | Proposed; no public API confirmed |
 
-1. Check that the name is available, and what it costs to renew.
-2. Check for conflicting trademarks.
-3. Register it in an account the owner controls, with multi-factor authentication and transfer lock.
+Only the main website domain is selected for the first deployment. Product subdomains are proposals, not permission to move or expose a product. Each product keeps its own hosting, backend, database and authentication until its owner approves a migration.
 
-If another name is chosen, no code changes. Only `VITE_SITE_URL` depends on it.
+## Cloudflare Pages settings
 
-## Connect this website
+Create a Pages project from `arazshirafkan/Wanger-web`:
 
-1. Add the domain to the Cloudflare Pages project and create the DNS record it asks for.
-2. Choose one main address, with or without `www`, and redirect the other to it.
-3. Set `VITE_SITE_URL` and `VITE_ALLOW_INDEXING=true` for Production, then rebuild.
-4. Check the canonical links, `sitemap.xml` and `robots.txt`.
-5. Enable DNSSEC. Add a CAA record for the certificate authorities in use.
-6. If the domain sends no email, publish SPF `v=spf1 -all` and DMARC `p=reject`. Otherwise configure SPF, DKIM and DMARC for the mail provider.
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node.js | Read from `.nvmrc` |
 
-`Strict-Transport-Security` covers only the website's own host. Add `includeSubDomains` only when every subdomain serves HTTPS, because it affects all products and is slow to undo.
+Add `wanger.uk` as the Pages custom domain. Add `www.wanger.uk` only as a redirect to the canonical root domain. Let Pages/Cloudflare create or validate the required DNS records; do not guess an origin IP or overwrite unrelated records.
+
+Production variables:
+
+- `VITE_SITE_URL=https://wanger.uk`
+- `VITE_ALLOW_INDEXING=true`
+- `VITE_CONTACT_EMAIL`: leave unset until a monitored mailbox exists.
+- `VITE_SECURITY_EMAIL`: leave unset until a monitored security mailbox exists.
+
+Keep preview deployments non-indexable. Never put secrets in `VITE_*` variables; they are public in the built website.
+
+## Launch checks
+
+1. Confirm the Pages deployment succeeds from `main`.
+2. Connect `wanger.uk` and configure `www.wanger.uk` to redirect to it.
+3. Confirm HTTPS and the canonical URL.
+4. Check `/robots.txt`, `/sitemap.xml`, `/.well-known/security.txt` (only when a real security contact is configured), and the security headers.
+5. Verify the home page and Persian routes return 200, and an unknown route returns 404.
+6. Enable DNSSEC after confirming the registrar/zone configuration supports it. Add CAA only after confirming the certificate authority used by the active Pages certificate.
+7. Do not publish mail DNS records until an actual mail provider is selected. If the domain will never send mail, configure an explicit SPF/DMARC policy after verifying there are no mail services to preserve.
+
+Cloudflare zone settings currently have Full SSL, an active certificate, Always Use HTTPS enabled, and minimum TLS 1.2. The zone currently has no DNS records, including no MX, SPF, DKIM or DMARC records.
+
+`Strict-Transport-Security` covers only the website's own host. Add `includeSubDomains` only when every subdomain serves HTTPS; it affects all products and is slow to undo.
 
 ## Move a product
 
-Each move needs the owner's approval and is done in that product's own project.
+Each product migration needs the owner's approval and is done in that product's own project.
 
 1. Add the new address in the product's hosting while the old one keeps working.
 2. Update its OAuth redirect URIs, allowed origins, Telegram settings and cookies.
@@ -46,7 +69,7 @@ Each move needs the owner's approval and is done in that product's own project.
 
 MedTrack needs extra care: its installed web app and push subscriptions belong to the current origin, so users must subscribe again.
 
-Delete DNS records of services that are shut down. A forgotten record can let someone else take over the subdomain.
+Delete DNS records only for services confirmed to be shut down. A forgotten record can let someone else take over the subdomain.
 
 ## Boundaries
 
