@@ -16,7 +16,7 @@ The production website is deployed to the Cloudflare Worker `wanger-web`. The `w
 | `platform.wanger.uk`  | Platform                          | Proposed; no public interface                           |
 | `docs.wanger.uk`      | Documentation                     | Proposed; not deployed                                  |
 | `status.wanger.uk`    | Status page                       | Proposed; not deployed                                  |
-| `api.wanger.uk`      | Public API                        | Proposed; no public API confirmed                       |
+| `api.wanger.uk`       | Public API                        | Proposed; no public API confirmed                       |
 
 Only the main website is hosted on this Worker. Product subdomains are not permission to move or expose a product. Each product keeps its own hosting, backend, database and authentication until its owner approves a migration.
 
@@ -37,7 +37,7 @@ The repository contains `wrangler.jsonc`:
 | Setting                 | Value                 |
 | ----------------------- | --------------------- |
 | Worker name             | `wanger-web`          |
-| Compatibility date      | `2026-12-17`           |
+| Compatibility date      | `2026-12-17`          |
 | Static assets directory | `./dist`              |
 | HTML handling           | `auto-trailing-slash` |
 | Not found handling      | `404-page`            |
