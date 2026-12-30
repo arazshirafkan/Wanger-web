@@ -25,6 +25,7 @@ Only the main website domain is selected for the first deployment. Product subdo
 Create a Pages project from `arazshirafkan/Wanger-web`:
 
 | Setting                | Value              |
+| ---------------------- | ------------------ |
 | Production branch      | `main`             |
 | Framework preset       | None               |
 | Build command          | `npm run build`    |
