@@ -83,7 +83,7 @@ async function writePage(path, language, file) {
   await write(file, html);
 }
 
-// "/about" becomes about.html. Cloudflare Pages serves it at /about, without a trailing slash.
+// "/about" becomes about.html. Cloudflare Workers Static Assets serves it at /about, without a trailing slash.
 const fileFor = (path) => (path === '/' ? 'index.html' : `${path.slice(1)}.html`);
 
 let count = 0;
@@ -92,7 +92,7 @@ for (const language of LANGUAGES) {
     await writePage(path, language, fileFor(localizePath(path, language)));
     count += 1;
   }
-  // Cloudflare Pages serves the nearest 404.html, so each language has its own.
+  // Cloudflare Workers Static Assets serves the nearest 404.html, so each language has its own.
   await writePage('/404', language, fileFor(localizePath('/404', language)));
 }
 

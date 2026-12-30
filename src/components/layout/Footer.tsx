@@ -80,6 +80,7 @@ export function Footer() {
       <div className="container-page border-t border-navy-800 py-3">
         <p
           dir="ltr"
+          lang="en"
           className="text-left text-[0.6875rem] leading-5 text-on-navy-muted/70"
         >
           Powered by Araz Shirafkan &amp; Kimia Seifi
