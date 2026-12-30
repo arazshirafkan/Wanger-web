@@ -40,7 +40,7 @@ No configuration is needed. Optional public settings are described in [`.env.exa
 | `npm run test:e2e`    | Browser and accessibility tests on `dist/` (run `npm run build` first) |
 | `npm run lint`        | ESLint with type information                                           |
 | `npm run format`      | Format with Prettier                                                   |
-| `npm run audit`      | Check dependencies for known vulnerabilities                           |
+| `npm run audit`       | Check dependencies for known vulnerabilities                           |
 | `npm run check:links` | Open every external link in `dist/`, including the files an app needs  |
 | `npm run check`       | Format check, lint, tests and build                                    |
 
