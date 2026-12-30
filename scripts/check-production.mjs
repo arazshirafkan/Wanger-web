@@ -12,11 +12,19 @@ function pass(message) {
   console.log(`PASS  ${message}`);
 }
 
+const httpHome = await request('http://wanger.uk/', { redirect: 'manual' });
+assert.ok([301, 308].includes(httpHome.status), `HTTP to HTTPS returned HTTP ${httpHome.status}`);
+assert.equal(new URL(httpHome.headers.get('location') ?? 'https://invalid.example').protocol, 'https:');
+pass('HTTP is redirected to HTTPS');
+
 const home = await request(`${origin}/`, { redirect: 'manual' });
 assert.equal(home.status, 200, `Home page returned HTTP ${home.status}`);
 assert.match(home.headers.get('content-type') ?? '', /text\/html/i);
 const html = await home.text();
 pass('Apex home page returns HTTP 200 HTML');
+assert.match(html, /Powered by Araz Shirafkan\\s*&amp;\\s*Kimia Seifi|Powered by Araz Shirafkan\\s*&\\s*Kimia Seifi/);
+assert.ok(html.indexOf('Powered by Araz Shirafkan') < html.lastIndexOf('</footer>'));
+pass('Creator credit is present inside the footer');
 
 const canonicalTag = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i)?.[0] ?? '';
 assert.ok(canonicalTag, 'Canonical link is missing');
