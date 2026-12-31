@@ -13,6 +13,7 @@ const preview: SiteConfig = {
   allowIndexing: false,
   contactEmail: null,
   securityEmail: null,
+  platformDashboardUrl: null,
 };
 const production: SiteConfig = {
   ...preview,
