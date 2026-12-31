@@ -13,14 +13,14 @@ const IDENTITY = ['consent', 'protocol', 'session', 'authorization', 'exit'] as 
 
 /** `null` means the thing is simply true today and has no release stage. */
 const SERVICES: readonly {
-  readonly key: 'products' | 'hub' | 'identity' | 'api' | 'developers';
+  readonly key: 'products' | 'platform' | 'identity' | 'api' | 'developers';
   readonly status: ProductStatus | null;
 }[] = [
   { key: 'products', status: null },
-  { key: 'hub', status: findProduct('hub')?.status ?? 'planned' },
-  { key: 'identity', status: 'planned' },
-  { key: 'api', status: 'planned' },
-  { key: 'developers', status: 'planned' },
+  { key: 'platform', status: findProduct('platform')?.status ?? 'in-development' },
+  { key: 'identity', status: 'in-development' },
+  { key: 'api', status: 'in-development' },
+  { key: 'developers', status: 'in-development' },
 ];
 
 export function Component() {
