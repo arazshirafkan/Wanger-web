@@ -31,7 +31,7 @@ export const platform: Product = {
       },
       description: {
         en: 'OpenID Connect sign-in with authorization code and PKCE, Google as an upstream provider, account and session management, consent and additional security factors.',
-        fa: 'ورود OpenID Connect با جریان Authorization Code و PKCE، اتصال به Google، مدیریت حساب و نشست، رضایت‌نامه و لایه‌های امنیتی تکمیلی.',
+        fa: 'ورود OpenID Connect با جریان کد مجوزدهی و PKCE، اتصال به Google، مدیریت حساب و نشست، رضایت‌نامه و لایه‌های امنیتی تکمیلی.',
       },
     },
     {
