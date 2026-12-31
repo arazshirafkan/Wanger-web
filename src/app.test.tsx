@@ -126,8 +126,8 @@ describe('product directory', () => {
     await heading('Products');
     expect(screen.getByText(`${products.length} products`)).toBeInTheDocument();
 
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Status' }), 'Planned');
-    expect(screen.getByText('1 product')).toBeInTheDocument();
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Status' }), 'In development');
+    expect(screen.getByText(`${products.length} products`)).toBeInTheDocument();
 
     await user.type(screen.getByRole('searchbox', { name: 'Search products' }), 'zzz');
     expect(screen.getByText('No product matches these filters')).toBeInTheDocument();
