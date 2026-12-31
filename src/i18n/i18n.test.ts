@@ -27,6 +27,7 @@ const LANGUAGE_NEUTRAL = new Set([
   'legal.metaTitle',
   'platform.services.hub.name',
   'platform.services.identity.name',
+  'platform.services.platform.name',
 ]);
 
 describe('language files', () => {
