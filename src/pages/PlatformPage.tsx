@@ -101,6 +101,13 @@ export function Component() {
             </li>
           ))}
         </ul>
+        {siteConfig.platformDashboardUrl ? (
+          <div className="mt-6">
+            <ExternalLink href={siteConfig.platformDashboardUrl} className={textLinkStyles}>
+              {t('platform.accountLink')}
+            </ExternalLink>
+          </div>
+        ) : null}
       </Section>
 
       <Section title={t('platform.securityTitle')}>
