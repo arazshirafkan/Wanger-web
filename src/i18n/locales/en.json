@@ -277,7 +277,8 @@
     "securityBody": "Requests between products are to be treated like requests from the internet: authenticated, limited to what they need, and recorded.",
     "scaleTitle": "Growing without rewriting",
     "scaleBody": "Services start small and modular. A part is separated only when it needs different scaling, technology or isolation.",
-    "cta": "Explore the Platform"
+    "cta": "Explore the Platform",
+    "accountLink": "Open your Wanger account"
   },
   "about": {
     "metaTitle": "About Wanger | Mission and principles",

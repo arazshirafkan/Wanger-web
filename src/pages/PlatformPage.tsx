@@ -5,7 +5,10 @@ import { ArrowLink } from '@/components/ui/ArrowLink';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { PrincipleList } from '@/components/ui/PrincipleList';
 import { Section } from '@/components/ui/Section';
+import { ExternalLink } from '@/components/ui/ExternalLink';
+import { textLinkStyles } from '@/components/ui/styles';
 import { PATHS } from '@/config/routes';
+import { siteConfig } from '@/config/site';
 import { findProduct, type ProductStatus } from '@/content/products';
 
 const INFRASTRUCTURE = ['replaceable', 'contracts', 'graceful', 'automation'] as const;
@@ -98,6 +101,13 @@ export function Component() {
             </li>
           ))}
         </ul>
+        {siteConfig.platformDashboardUrl ? (
+          <div className="mt-6">
+            <ExternalLink href={siteConfig.platformDashboardUrl} className={textLinkStyles}>
+              {t('platform.accountLink')}
+            </ExternalLink>
+          </div>
+        ) : null}
       </Section>
 
       <Section title={t('platform.securityTitle')}>
