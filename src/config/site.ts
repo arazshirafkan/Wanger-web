@@ -8,6 +8,8 @@ export interface SiteConfig {
   readonly allowIndexing: boolean;
   readonly contactEmail: string | null;
   readonly securityEmail: string | null;
+  /** Public dashboard origin; null until the Platform dashboard is deployed. */
+  readonly platformDashboardUrl: string | null;
 }
 
 interface SiteEnvironment {
@@ -15,6 +17,7 @@ interface SiteEnvironment {
   readonly VITE_ALLOW_INDEXING?: string | undefined;
   readonly VITE_CONTACT_EMAIL?: string | undefined;
   readonly VITE_SECURITY_EMAIL?: string | undefined;
+  readonly VITE_PLATFORM_DASHBOARD_URL?: string | undefined;
 }
 
 function read<T>(name: string, value: string | undefined, parse: (v: string) => T | null) {
@@ -36,6 +39,11 @@ export function readSiteConfig(env: SiteEnvironment): SiteConfig {
     allowIndexing,
     contactEmail: read('VITE_CONTACT_EMAIL', env.VITE_CONTACT_EMAIL, toEmailAddress),
     securityEmail: read('VITE_SECURITY_EMAIL', env.VITE_SECURITY_EMAIL, toEmailAddress),
+    platformDashboardUrl: read(
+      'VITE_PLATFORM_DASHBOARD_URL',
+      env.VITE_PLATFORM_DASHBOARD_URL,
+      toSiteOrigin,
+    ),
   };
 }
 
