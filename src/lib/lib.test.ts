@@ -54,6 +54,7 @@ describe('readSiteConfig', () => {
       allowIndexing: false,
       contactEmail: null,
       securityEmail: null,
+      platformDashboardUrl: null,
     });
   });
 
