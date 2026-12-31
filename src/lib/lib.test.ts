@@ -145,7 +145,9 @@ describe('product search', () => {
   });
 
   it('combines category and status', () => {
-    expect(slugs({ category: 'infrastructure', status: 'in-development' }, 'en')).toEqual(['platform']);
+    expect(
+      slugs({ category: 'infrastructure', status: 'in-development' }, 'en'),
+    ).toEqual(['platform']);
     expect(slugs({ category: 'health', status: 'planned' }, 'en')).toEqual([]);
   });
 });
