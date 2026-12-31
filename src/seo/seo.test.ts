@@ -73,7 +73,7 @@ describe('document head', () => {
       /Status: In development\.$/,
     );
     expect(getPageMeta('/products/platform', 'fa', t.fa).description).toMatch(
-      /وضعیت: برنامه‌ریزی‌شده\.$/,
+      /وضعیت: در حال توسعه\.$/,
     );
   });
 
