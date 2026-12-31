@@ -16,7 +16,7 @@ export const platform: Product = {
   },
   overview: {
     en: 'Wanger Platform is a separate FastAPI service with a PostgreSQL database. It brings Wanger ID, product integration, billing and credits, notifications, support, status, analytics, configuration and developer services behind versioned APIs. A bilingual dashboard and Python and TypeScript SDKs are included.',
-    fa: 'Wanger Platform سرویسی مستقل بر پایه‌ی FastAPI و پایگاه داده‌ی PostgreSQL است. Wanger ID، اتصال محصولات، اعتبار و صورت‌حساب، اعلان‌ها، پشتیبانی، وضعیت سرویس، تحلیل، تنظیمات و خدمات توسعه‌دهندگان را از طریق APIهای نسخه‌بندی‌شده ارائه می‌کند. داشبورد دوزبانه و SDKهای پایتون و TypeScript نیز دارد.',
+    fa: 'Wanger Platform سرویسی مستقل بر پایه‌ی FastAPI و پایگاه داده‌ی PostgreSQL است. Wanger ID، اتصال محصولات، اعتبار و صورت‌حساب، اعلان‌ها، پشتیبانی، وضعیت سرویس، تحلیل، تنظیمات و خدمات توسعه‌دهندگان را از طریق APIهای نسخه‌بندی‌شده ارائه می‌کند. داشبورد دوزبانه و ابزارهای توسعه برای پایتون و تایپ‌اسکریپت نیز دارد.',
   },
   purpose: {
     en: 'Products should be able to share accounts and infrastructure without sharing databases or becoming dependent on one another. The Platform provides explicit, authenticated API boundaries while each product keeps its own data and authorization decisions.',
@@ -71,7 +71,7 @@ export const platform: Product = {
       status: 'built',
       title: {
         en: 'Python and TypeScript SDKs',
-        fa: 'SDKهای Python و TypeScript',
+        fa: 'ابزارهای توسعه برای پایتون و تایپ‌اسکریپت',
       },
       description: {
         en: 'Client libraries and a published OpenAPI contract for products integrating through the Platform API.',
