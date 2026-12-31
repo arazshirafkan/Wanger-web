@@ -49,7 +49,6 @@ When the Platform is deployed and a product is approved for integration:
 - Keep essential product functions independent of Platform availability.
 - Do not publish a production endpoint or change DNS, hosting or paid infrastructure without the owner's explicit approval.
 
-
 ## Known limitations
 
 - React, the router and i18next make up most of the roughly 140 kB (gzip) main script. Page text is readable before it loads.
