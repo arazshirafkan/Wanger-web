@@ -25,7 +25,10 @@ export const platform: Product = {
   features: [
     {
       status: 'built',
-      title: { en: 'Wanger ID and account security', fa: 'Wanger ID و امنیت حساب' },
+      title: {
+        en: 'Wanger ID and account security',
+        fa: 'Wanger ID و امنیت حساب',
+      },
       description: {
         en: 'OpenID Connect sign-in with authorization code and PKCE, Google as an upstream provider, account and session management, consent and additional security factors.',
         fa: 'ورود OpenID Connect با جریان Authorization Code و PKCE، اتصال به Google، مدیریت حساب و نشست، رضایت‌نامه و لایه‌های امنیتی تکمیلی.',
@@ -33,7 +36,10 @@ export const platform: Product = {
     },
     {
       status: 'built',
-      title: { en: 'Product APIs and Connect', fa: 'API محصولات و Connect' },
+      title: {
+        en: 'Product APIs and Connect',
+        fa: 'API محصولات و Connect',
+      },
       description: {
         en: 'Product registry, scoped API keys, service authentication, signed webhooks and API usage records.',
         fa: 'فهرست محصولات، کلیدهای API محدودشده، احراز هویت سرویس‌ها، وب‌هوک‌های امضاشده و ثبت میزان استفاده از API.',
@@ -41,7 +47,10 @@ export const platform: Product = {
     },
     {
       status: 'built',
-      title: { en: 'Billing, plans and credits', fa: 'اعتبار، طرح‌ها و سهمیه‌ها' },
+      title: {
+        en: 'Billing, plans and credits',
+        fa: 'اعتبار، طرح‌ها و سهمیه‌ها',
+      },
       description: {
         en: 'Plans, entitlements, quotas, promotions and an append-only credit ledger. A payment interface exists, but payment processing is not implemented.',
         fa: 'طرح‌ها، دسترسی‌ها، سهمیه‌ها، اعتبارهای تشویقی و دفترکل اعتبارِ فقط‌افزودنی. رابط پرداخت وجود دارد، اما پردازش واقعی پرداخت هنوز پیاده‌سازی نشده است.',
@@ -49,7 +58,10 @@ export const platform: Product = {
     },
     {
       status: 'built',
-      title: { en: 'Shared product operations', fa: 'خدمات مشترک محصولات' },
+      title: {
+        en: 'Shared product operations',
+        fa: 'خدمات مشترک محصولات',
+      },
       description: {
         en: 'Notifications, support tickets, service status, declared-event analytics, feature configuration and developer application management.',
         fa: 'اعلان‌ها، درخواست‌های پشتیبانی، وضعیت سرویس، تحلیل رویدادهای تعریف‌شده، تنظیم قابلیت‌ها و مدیریت برنامه‌های توسعه‌دهندگان.',
@@ -57,7 +69,10 @@ export const platform: Product = {
     },
     {
       status: 'built',
-      title: { en: 'Python and TypeScript SDKs', fa: 'SDKهای Python و TypeScript' },
+      title: {
+        en: 'Python and TypeScript SDKs',
+        fa: 'SDKهای Python و TypeScript',
+      },
       description: {
         en: 'Client libraries and a published OpenAPI contract for products integrating through the Platform API.',
         fa: 'کتابخانه‌های کلاینت و قرارداد OpenAPI برای اتصال محصولات از طریق API پلتفرم.',
@@ -65,7 +80,10 @@ export const platform: Product = {
     },
     {
       status: 'in-development',
-      title: { en: 'Production deployment and first product integration', fa: 'راه‌اندازی عملیاتی و اتصال نخستین محصول' },
+      title: {
+        en: 'Production deployment and first product integration',
+        fa: 'راه‌اندازی عملیاتی و اتصال نخستین محصول',
+      },
       description: {
         en: 'The implementation passes repository CI, but hosting, production secrets, database, mail and the first product connection still need to be configured and verified.',
         fa: 'پیاده‌سازی از آزمون‌های CI مخزن عبور می‌کند، اما میزبانی، کلیدهای محرمانه‌ی عملیاتی، پایگاه داده، ایمیل و اتصال نخستین محصول هنوز باید راه‌اندازی و بررسی شوند.',
@@ -87,10 +105,22 @@ export const platform: Product = {
     ],
   },
   stack: {
-    interface: { en: 'Bilingual React dashboard and SDKs', fa: 'داشبورد React دوزبانه و SDKها' },
-    signIn: { en: 'OpenID Connect and PKCE', fa: 'OpenID Connect و PKCE' },
-    server: { en: 'Python and FastAPI', fa: 'Python و FastAPI' },
-    database: { en: 'PostgreSQL', fa: 'PostgreSQL' },
+    interface: {
+      en: 'Bilingual React dashboard and SDKs',
+      fa: 'داشبورد React دوزبانه و SDKها',
+    },
+    signIn: {
+      en: 'OpenID Connect and PKCE',
+      fa: 'OpenID Connect و PKCE',
+    },
+    server: {
+      en: 'Python and FastAPI',
+      fa: 'Python و FastAPI',
+    },
+    database: {
+      en: 'PostgreSQL',
+      fa: 'PostgreSQL',
+    },
   },
   limitations: {
     en: [
@@ -111,11 +141,17 @@ export const platform: Product = {
   repositoryUrl: 'https://github.com/arazshirafkan/Wanger-platform',
   documentation: {
     url: 'https://github.com/arazshirafkan/Wanger-platform#readme',
-    label: { en: 'Technical overview and setup', fa: 'معماری و راه‌اندازی فنی (انگلیسی)' },
+    label: {
+      en: 'Technical overview and setup',
+      fa: 'معماری و راه‌اندازی فنی (انگلیسی)',
+    },
   },
   support: {
     url: 'https://github.com/arazshirafkan/Wanger-platform/issues',
-    label: { en: 'Platform issues', fa: 'مسائل و پیشنهادهای Platform' },
+    label: {
+      en: 'Platform issues',
+      fa: 'مسائل و پیشنهادهای Platform',
+    },
   },
   privacyPolicyUrl: null,
   image: null,
