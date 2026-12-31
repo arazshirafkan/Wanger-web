@@ -38,7 +38,7 @@ Checked on 25 December 2026. The product repositories were read, copied and test
 | Academy   | In development | `wanger-academy-engine` `d01c683`, version 0.1.0, MIT licence. Local application, no hosted service.                    | 672 passed, 1 failed, 2 skipped with the optional packages. The failure is explained [below](#the-failing-academy-test). A real FFmpeg render and eSpeak NG speech worked. |
 | Couples   | In development | `wanger-couples` `eb7c8e3`. The code holds placeholders instead of a database address, and no public address is listed. | No tests exist. The bot file compiles.                                                                                                                                     |
 | Hub       | In development | `mother_bot/hub` in `wanger-bot` `2b7ae02`. Not deployed. The folder sits among other bots, so it is not linked.        | 72 passed with PostgreSQL and Redis.                                                                                                                                       |
-| Platform  | In development | `Wanger-platform` `c167047`; FastAPI service, dashboard, OpenAPI and SDKs. | CI and CodeQL passed before merge. Not deployed; no product connected; no real payment processing. |
+| Platform  | In development | `Wanger-platform` `c167047`; FastAPI service, dashboard, OpenAPI and SDKs.                             | CI and CodeQL passed before merge. Not deployed; no product connected; no real payment processing.                 |
 
 ### MedTrack is unreachable
 
