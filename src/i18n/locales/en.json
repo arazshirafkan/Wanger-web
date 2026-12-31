@@ -209,10 +209,10 @@
   },
   "platform": {
     "metaTitle": "Platform and architecture | Wanger",
-    "metaDescription": "How Wanger products stay independent, what they share today, and what is planned for Wanger ID and public APIs.",
+    "metaDescription": "What Wanger Platform has implemented, how products will connect through secure APIs, and what remains before production.",
     "title": "Independent by design",
-    "lead": "Wanger products share rules, not databases. This page explains what exists today and what is still a plan.",
-    "stateTitle": "What exists and what does not",
+    "lead": "Wanger products keep their own data and release cycles. Wanger Platform provides shared services through explicit APIs; its implementation exists, but production integration is still ahead.",
+    "stateTitle": "Shared services and their current state",
     "stateCaption": "Shared services and their current state",
     "stateService": "Service",
     "stateNow": "State",
@@ -228,15 +228,19 @@
       },
       "identity": {
         "name": "Wanger ID",
-        "detail": "One optional account for several products. Requirements are written; nothing is built."
+        "detail": "OpenID Connect with PKCE, Google sign-in, account and session management are implemented. A production identity issuer is not running yet."
       },
       "api": {
-        "name": "Public APIs",
-        "detail": "No public API is offered today."
+        "name": "Product APIs and Connect",
+        "detail": "Scoped API keys, service authentication, signed webhooks and usage endpoints are implemented. No production API endpoint is available yet."
       },
       "developers": {
         "name": "Developer integration",
-        "detail": "Developer documentation and keys will follow the first public API."
+        "detail": "Application management, the OpenAPI contract and Python and TypeScript SDKs are implemented. External product access awaits deployment and review."
+      },
+      "platform": {
+        "name": "Wanger Platform",
+        "detail": "The modular API, bilingual dashboard and SDKs are implemented and pass CI. The service is not deployed and no product is connected yet."
       }
     },
     "independenceTitle": "One product, one stack",
@@ -249,19 +253,19 @@
       },
       "contracts": {
         "title": "Contracts, not shortcuts",
-        "body": "Products will talk to shared services through documented APIs, never through another product’s database."
+        "body": "Products connect through documented, versioned APIs and SDKs, never through another product’s database."
       },
       "graceful": {
         "title": "Useful when something is down",
-        "body": "A shared service must not become a reason for every product to stop."
+        "body": "A product must keep essential functions available when a shared service is down. Integration is optional and must fail safely."
       },
       "automation": {
         "title": "Checked automatically",
         "body": "Code changes should pass automated tests before they are merged. Couples does not have such tests yet."
       }
     },
-    "identityTitle": "Wanger ID, when it is ready",
-    "identityBody": "A shared account is convenient, and it is also a single target for attackers. We will not add it until these questions have good answers.",
+    "identityTitle": "Wanger ID and product identity",
+    "identityBody": "The Platform implements the identity provider, but it is not deployed yet. Product integration will use OpenID Connect with PKCE, exact redirect URIs and explicit consent.",
     "identity": {
       "consent": "You choose which products are linked to your account.",
       "protocol": "Sign-in uses open standards: OAuth 2.0 and OpenID Connect.",
@@ -273,7 +277,7 @@
     "securityBody": "Requests between products are to be treated like requests from the internet: authenticated, limited to what they need, and recorded.",
     "scaleTitle": "Growing without rewriting",
     "scaleBody": "Services start small and modular. A part is separated only when it needs different scaling, technology or isolation.",
-    "cta": "See the products"
+    "cta": "Explore the Platform"
   },
   "about": {
     "metaTitle": "About Wanger | Mission and principles",

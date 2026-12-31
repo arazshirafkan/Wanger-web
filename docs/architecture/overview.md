@@ -35,19 +35,19 @@ components + pages ┘        │
 
 The website links to products and shares nothing with them: no code, session or data. Each product keeps its own backend, database, authentication and deployment.
 
-## Future Wanger ID
+## Wanger Platform integration
 
-**Not implemented.** No sign-in exists on this website, and none should be added as a placeholder. Requirements for a later phase:
+The separate `Wanger-platform` repository now contains the shared FastAPI service, PostgreSQL schema, OpenID Connect identity provider, product APIs, dashboard and Python and TypeScript SDKs. Its implementation and automated checks exist, but the service has **not been deployed** and no product is connected.
 
-- **Central identity:** an OpenID Connect provider on its own origin, with its own database and threat model.
-- **OAuth:** authorization code flow with PKCE, exact redirect URIs, and one registered client per product.
-- **Sessions:** each product keeps its own session in a `__Host-` cookie that is `Secure`, `HttpOnly` and `SameSite`. Never set a session cookie on the parent domain: one weak subdomain could then read or replace it.
-- **Authorization:** identity says who a person is. Every product still decides what that person may do.
-- **Account management:** linking, unlinking, export, deletion, session list and recovery.
-- **Cross-product access:** explicit consent and narrow, short-lived, revocable tokens. No shared database.
-- **Migration:** Architect and MedTrack already have Google sign-in, and Couples uses pairing links. Existing accounts must never be merged by email address alone.
+This website remains a static, public information site. It has no account, session, database or backend, and it does not need a Wanger ID login. The Platform is listed as a product and linked to its source repository; this is a documented product relationship, not a live authentication integration.
 
-Sharing a parent domain does not make authentication secure.
+When the Platform is deployed and a product is approved for integration:
+
+- Use OpenID Connect authorization code flow with PKCE and exact registered redirect URIs.
+- Keep each product's own session, database and authorization decisions. Never share a parent-domain session cookie or access another product's database.
+- Link existing accounts only after a verified sign-in or another approved proof of ownership. Never merge accounts by an unverified email address.
+- Keep essential product functions independent of Platform availability.
+- Do not publish a production endpoint or change DNS, hosting or paid infrastructure without the owner's explicit approval.
 
 ## Known limitations
 
